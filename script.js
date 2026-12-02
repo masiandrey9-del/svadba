@@ -1,38 +1,22 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // ==================== 1. ПЕРСОНАЛИЗАЦИЯ ПО ССЫЛКЕ (?guest=... & ?kids=1) ====================
+  // ==================== 1. ПЕРСОНАЛИЗАЦИЯ ПРИГЛАШЕНИЯ ПО ССЫЛКЕ (?guest=... & ?pair=1) ====================
   const params = new URLSearchParams(window.location.search);
   const guestName = params.get('guest')?.trim();
-  const withKids = params.get('kids') === '1' || params.get('kids') === 'true';
+  const isPairInvite = params.get('pair') === '1' || params.get('pair') === 'true';
 
   const envelopeGuestEl = document.getElementById('envelope-guest-name');
   const greetingTitleEl = document.getElementById('greeting-title');
-  const guestInputEl = document.getElementById('guest-name-input');
-  const kidsBadgeEl = document.getElementById('kids-badge');
-  const kidsTitleEl = document.getElementById('kids-title');
-  const kidsCopyEl = document.getElementById('kids-copy');
 
   if (guestName) {
     envelopeGuestEl.textContent = guestName;
     greetingTitleEl.textContent = `${guestName}!`;
-    guestInputEl.value = guestName;
   }
 
-  if (withKids) {
-    kidsBadgeEl.textContent = 'Семейный формат · Ждём с детьми';
-    kidsTitleEl.textContent = 'Приходите всей семьёй!';
-    kidsCopyEl.textContent =
-      'Мы будем очень рады видеть вас вместе с детьми — обязательно берите их с собой, чтобы разделить этот тёплый весенний день всей семьёй.';
-  }
-
-  // ==================== 2. МЕДЛЕННОЕ 3D-ОТКРЫТИЕ КОНВЕРТА И МУЗЫКА ====================
+  // ==================== 2. СТАРТОВЫЙ КОНВЕРТ И АВТОЗАПУСК МУЗЫКИ ====================
   const splash = document.getElementById('envelope-splash');
   const trigger = document.getElementById('envelope-trigger');
-  const musicFab = document.getElementById('music-fab');
-  const heroMusicBtn = document.getElementById('hero-music-btn');
-  const heroPlayIcon = document.getElementById('hero-play-icon');
+  const heroSection = document.getElementById('hero');
   const floatingRsvp = document.getElementById('floating-rsvp-btn');
-
-  // Второй открытый конверт внизу Hero
   const heroCardTrigger = document.getElementById('hero-card-trigger');
   const heroCardHint = document.getElementById('hero-card-hint');
 
@@ -40,6 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let musicInterval = null;
   let isPlaying = false;
 
+  // Мягкий перезвон (временная замена до загрузки выбранного MP3-трека)
   function playSoftChime() {
     if (!audioCtx) return;
     const notes = [261.63, 329.63, 392.0, 493.88, 523.25];
@@ -70,39 +55,13 @@ document.addEventListener('DOMContentLoaded', () => {
         isPlaying = true;
         playSoftChime();
         musicInterval = setInterval(playSoftChime, 1900);
-        updateMusicUI();
       }
     } catch (_) {
-      // Игнорируем ограничения окружения
+      // Игнорируем ограничения браузера, если аудиоконтекст недоступен
     }
   }
 
-  function stopMusic() {
-    isPlaying = false;
-    if (musicInterval) {
-      clearInterval(musicInterval);
-      musicInterval = null;
-    }
-    updateMusicUI();
-  }
-
-  function toggleMusic() {
-    if (isPlaying) {
-      stopMusic();
-    } else {
-      startMusic();
-    }
-  }
-
-  function updateMusicUI() {
-    heroPlayIcon.textContent = isPlaying ? '❚❚' : '▶';
-    musicFab.classList.toggle('is-playing', isPlaying);
-    musicFab.querySelector('.music-fab-label').textContent = isPlaying ? 'Пауза' : 'Звук';
-  }
-
-  const heroSection = document.getElementById('hero');
-
-  // Медленная кинематографичная хореография 3D-конверта (~1.75s) + плавный вход Hero
+  // При нажатии на стартовый конверт сразу включаем музыку и плавно открываем сайт
   trigger.addEventListener('click', () => {
     if (splash.classList.contains('is-opening')) return;
     splash.classList.add('is-opening');
@@ -116,18 +75,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 1750);
   });
 
-  musicFab.addEventListener('click', toggleMusic);
-  heroMusicBtn.addEventListener('click', toggleMusic);
-
-  // Второй конверт внизу Hero: выдвигает открытку при нажатии
+  // Нижний открытый конверт на первом экране: плавно выдвигает пригласительную карточку по центру
   heroCardTrigger.addEventListener('click', () => {
     heroCardTrigger.classList.toggle('is-card-out');
     heroCardHint.classList.add('is-hidden-hint');
   });
 
-  // ==================== 3. ИСТИННЫЙ SCROLL-SCRUBBING (ДВИЖЕНИЕ ТОЛЬКО ПОКА СКРОЛЛИШЬ) ====================
-  // Когда элемент только появляется снизу -> прогресс 0.
-  // Когда доходит до середины экрана -> прогресс 1 (движение полностью завершено!).
+  // ==================== 3. АНИМАЦИЯ ПРИ ПРОКРУТКЕ (ПРИВЯЗАНА К ПОЗИЦИИ СКРОЛЛА) ====================
   function getScrollProgress(el, finishRatio = 0.56) {
     const vh = window.innerHeight;
     const rect = el.getBoundingClientRect();
@@ -159,22 +113,21 @@ document.addEventListener('DOMContentLoaded', () => {
     const sy = window.scrollY;
     const vh = window.innerHeight;
 
-    // 1. Обычные блоки: плавно поднимаются и проявляются к центру экрана
+    // Плавное появление текстовых блоков и карточек
     revealEls.forEach((el) => {
       const p = easeOutCubic(getScrollProgress(el, 0.68));
       el.style.opacity = String(0.15 + 0.85 * p);
       el.style.transform = `translate3d(0, ${(1 - p) * 32}px, 0)`;
     });
 
-    // 2. Заголовки: оптическое фокусирование (scale -> 1 к середине экрана)
+    // Фокусировка заголовков секций
     zoomTitleEls.forEach((el) => {
       const p = easeOutCubic(getScrollProgress(el, 0.62));
       el.style.opacity = String(0.15 + 0.85 * p);
       el.style.transform = `scale(${1 + (1 - p) * 0.1})`;
     });
 
-    // 3. Фотографии: плавно отдаляются (zoom-out) ровно пока скроллишь,
-    // и полностью фиксируются на scale(1) когда доходят до середины экрана
+    // Отдаление фотографий до масштаба 1:1 к середине экрана
     photoZoomFrames.forEach((frame) => {
       const img = frame.querySelector('img');
       if (!img) return;
@@ -183,7 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
       img.style.opacity = String(0.45 + 0.55 * p);
     });
 
-    // 4. Оттенки дресс-кода: выезжают по очереди по мере прокрутки к центру
+    // Поочерёдный выезд оттенков дресс-кода
     swatchEls.forEach((sw, idx) => {
       const pRaw = getScrollProgress(sw.parentElement, 0.58);
       const staggered = Math.max(0, Math.min(1, (pRaw - idx * 0.08) / 0.65));
@@ -192,7 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
       sw.style.transform = `translate3d(${(1 - p) * 36}px, 0, 0)`;
     });
 
-    // 5. Сходящаяся монограмма А & Н в футере
+    // Сближение инициалов «А & Н» в финальном блоке
     if (footerConverge) {
       const p = easeOutCubic(getScrollProgress(footerConverge, 0.72));
       const leftEl = footerConverge.querySelector('.mono-left');
@@ -207,7 +160,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    // 6. 3D-параллакс Hero (фон и парящие полароиды двигаются с разной скоростью)
+    // Параллакс фона и снимков на первом экране
     if (heroBg && sy < vh * 1.4) {
       const scale = 1.04 + Math.min(sy / vh, 1) * 0.08;
       heroBg.style.transform = `translate3d(0, ${sy * 0.22}px, 0) scale(${scale})`;
@@ -216,7 +169,7 @@ document.addEventListener('DOMContentLoaded', () => {
       heroPolaroids.style.transform = `translate3d(0, ${sy * -0.09}px, 0)`;
     }
 
-    // 7. Сквозная 3D-апертура: плавный зум и сдвиг при скролле
+    // Сквозное окно с фотографией между секциями
     if (aperturePhoto) {
       const parentRect = aperturePhoto.parentElement.getBoundingClientRect();
       if (parentRect.bottom > 0 && parentRect.top < vh) {
@@ -227,7 +180,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    // 8. Ботанические веточки: расцветают и поворачиваются при скролле
+    // Декоративные ботанические веточки
     botanicalEls.forEach((el) => {
       const speed = parseFloat(el.dataset.parallax || '0.1');
       const maxRot = parseFloat(el.dataset.rotate || '0');
@@ -238,7 +191,7 @@ document.addEventListener('DOMContentLoaded', () => {
       el.style.transform = `translate3d(0, ${rect.top * speed}px, 0) rotate(${rot}deg) scale(${scale})`;
     });
 
-    // 9. Движущийся фон в блоке «Мгновения»
+    // Движение фона в разделе «Мгновения»
     const momentsBg = document.getElementById('moments-bg-layer');
     if (momentsBg) {
       const mRect = momentsBg.parentElement.getBoundingClientRect();
@@ -248,17 +201,14 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    // 10. Горизонтальный скролл-сдвиг подзаголовков: к центру экрана встают ровно по центру (0px)
+    // Горизонтальное выравнивание подзаголовков
     splitEls.forEach((el) => {
       const p = easeOutCubic(getScrollProgress(el, 0.56));
       const dir = el.dataset.split === 'left' ? -1 : 1;
       el.style.transform = `translate3d(${(1 - p) * 28 * dir}px, 0, 0)`;
     });
 
-    // 11. Плавающие кнопки звука и RSVP
-    if (!document.body.classList.contains('splash-locked')) {
-      musicFab.classList.toggle('is-hidden', sy < vh * 0.65);
-    }
+    // Плавающая кнопка перехода к анкете
     if (!document.body.classList.contains('splash-locked') && !rsvpSubmitted) {
       const rsvpRect = rsvpSection.getBoundingClientRect();
       const showBtn = sy > 420 && rsvpRect.top > vh * 0.78;
@@ -271,7 +221,7 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', handleScrollMotion, { passive: true });
   handleScrollMotion();
 
-  // ==================== 4. ДОБАВИТЬ В КАЛЕНДАРЬ (GOOGLE + .ICS) ====================
+  // ==================== 4. ДОБАВЛЕНИЕ ДАТЫ В КАЛЕНДАРЬ ====================
   const googleCalBtn = document.getElementById('google-cal-btn');
   const icsCalBtn = document.getElementById('ics-cal-btn');
 
@@ -290,7 +240,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'PRODID:-//AndreyAndNatalya//Wedding//RU',
       'BEGIN:VEVENT',
       'UID:wedding-20270507-andrey-natalya@ryazan',
-      'DTSTAMP:20261201T120000Z',
+      'DTSTAMP:20261202T120000Z',
       'DTSTART:20270507T140000Z',
       'DTEND:20270507T203000Z',
       'SUMMARY:Свадьба Андрея и Натальи',
@@ -304,14 +254,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'wedding-andrey-natalya-07-05-2027.ics';
+    a.download = 'svadba-andrey-natalya-07-05-2027.ics';
     document.body.appendChild(a);
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
   });
 
-  // ==================== 5. ЛАЙТБОКС ДЛЯ ФОТО «МГНОВЕНИЯ» ====================
+  // ==================== 5. ПРОСМОТР ФОТОГРАФИЙ В ПОЛНОМ РАЗМЕРЕ ====================
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightbox-img');
   const lightboxClose = document.getElementById('lightbox-close');
@@ -334,7 +284,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.target === lightbox) closeLightbox();
   });
 
-  // ==================== 6. АНКЕТА ГОСТЯ (RSVP -> ОТДЕЛЬНЫЙ ПРОЕКТ SUPABASE) ====================
+  // ==================== 6. АНКЕТА ГОСТЯ (ОДИН ИЛИ ПАРА + ОТПРАВКА В SUPABASE) ====================
   const SUPABASE_URL = 'https://zuiuymckjhqgrdncvoxb.supabase.co';
   const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_sSI6KglA_8FCmAr_in7ORQ_GE-gOVRK';
 
@@ -344,15 +294,65 @@ document.addEventListener('DOMContentLoaded', () => {
   const rsvpResetBtn = document.getElementById('rsvp-reset-btn');
   const rsvpSubmitBtn = document.getElementById('rsvp-submit-btn');
 
+  const partyTypeInputs = document.querySelectorAll('input[name="party_type"]');
+  const guest1Heading = document.getElementById('guest-1-heading');
+  const guest2Block = document.getElementById('guest-2-block');
+  const guest2FirstInput = document.getElementById('guest-2-first');
+  const guest2LastInput = document.getElementById('guest-2-last');
+
+  function setPairMode(isPair) {
+    guest2Block.classList.toggle('is-hidden', !isPair);
+    guest2FirstInput.required = isPair;
+    guest2LastInput.required = isPair;
+    guest1Heading.textContent = isPair ? 'Данные первого гостя *' : 'Ваши данные *';
+    if (!isPair) {
+      guest2FirstInput.value = '';
+      guest2LastInput.value = '';
+    }
+  }
+
+  partyTypeInputs.forEach((radio) => {
+    radio.addEventListener('change', () => {
+      setPairMode(radio.value === 'pair' && radio.checked);
+    });
+  });
+
+  // Автоматически включаем режим пары, если в ссылке указано ?pair=1
+  if (isPairInvite) {
+    const pairRadio = document.querySelector('input[name="party_type"][value="pair"]');
+    if (pairRadio) {
+      pairRadio.checked = true;
+      setPairMode(true);
+    }
+  }
+
   rsvpForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const formData = new FormData(rsvpForm);
+    const isPair = formData.get('party_type') === 'pair';
+
+    const g1First = String(formData.get('guest_1_first') || '').trim();
+    const g1Last = String(formData.get('guest_1_last') || '').trim();
+    const g2First = String(formData.get('guest_2_first') || '').trim();
+    const g2Last = String(formData.get('guest_2_last') || '').trim();
+
+    const fullGuest1 = `${g1First} ${g1Last}`.trim();
+    const fullGuest2 = `${g2First} ${g2Last}`.trim();
+    const combinedNames = isPair ? `${fullGuest1} и ${fullGuest2}` : fullGuest1;
+
+    const winePref = String(formData.get('wine_preference') || '').trim();
+
     const payload = {
-      guest_name: String(formData.get('name') || '').trim(),
+      guest_name: combinedNames,
+      is_pair: isPair,
+      guest_1_first_name: g1First,
+      guest_1_last_name: g1Last,
+      guest_2_first_name: isPair ? g2First : null,
+      guest_2_last_name: isPair ? g2Last : null,
       attendance: String(formData.get('attendance') || ''),
       allergy: String(formData.get('allergy') || '').trim() || 'Нет',
       drinks: formData.getAll('drinks').join(', ') || 'Не указано',
-      kids_invite: withKids ? 'С детьми' : 'Без детей',
+      wine_preference: winePref || 'Не указано',
       source_url: window.location.href
     };
 
@@ -378,7 +378,7 @@ document.addEventListener('DOMContentLoaded', () => {
       rsvpSubmitted = true;
       floatingRsvp.classList.add('is-hidden');
       rsvpForm.classList.add('is-hidden');
-      rsvpSummary.textContent = `${payload.guest_name}: «${payload.attendance}». Напитки: ${payload.drinks}.`;
+      rsvpSummary.textContent = `${combinedNames}: «${payload.attendance}». Напитки: ${payload.drinks}${winePref ? ` (${winePref})` : ''}.`;
       rsvpSuccess.classList.remove('is-hidden');
     } catch (err) {
       alert('Не удалось отправить анкету. Пожалуйста, попробуйте ещё раз чуть позже.');
@@ -390,7 +390,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   rsvpResetBtn.addEventListener('click', () => {
     rsvpForm.reset();
-    if (guestName) guestInputEl.value = guestName;
+    setPairMode(isPairInvite);
+    if (isPairInvite) {
+      const pairRadio = document.querySelector('input[name="party_type"][value="pair"]');
+      if (pairRadio) pairRadio.checked = true;
+    }
     rsvpSuccess.classList.add('is-hidden');
     rsvpForm.classList.remove('is-hidden');
     rsvpSubmitted = false;
@@ -419,7 +423,7 @@ document.addEventListener('DOMContentLoaded', () => {
   updateCountdown();
   setInterval(updateCountdown, 1000);
 
-  // ==================== 8. ИНТЕРАКТИВНЫЙ ДРЕСС-КОД И ДЕМО-ССЫЛКИ ====================
+  // ==================== 8. ПОДСВЕТКА ОТТЕНКОВ ДРЕСС-КОДА И ТЕСТОВЫЕ ССЫЛКИ ====================
   const dresscodeSection = document.getElementById('dresscode');
   const swatchBtns = document.querySelectorAll('.swatch');
   swatchBtns.forEach((btn) => {

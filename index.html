@@ -4,19 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Андрей и Наталья — 07.05.2027 | Свадебное приглашение</title>
-  <meta name="description" content="Приглашение на свадьбу Андрея и Натальи. 7 мая 2027 года, ресторан «Каприз», Рязань." />
+  <meta name="description" content="Приглашение на свадьбу Андрея и Натальи. 7 мая 2027 года, город Рязань." />
   <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Marck+Script&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body class="splash-locked">
 
-  <!-- ==================== 1. ПОЛНОЭКРАННЫЙ 3D КОНВЕРТ (КАК В МАКЕТ №11) ==================== -->
+  <!-- ==================== 1. СТАРТОВЫЙ 3D-КОНВЕРТ ==================== -->
   <div id="envelope-splash" class="envelope-splash" role="dialog" aria-label="Открыть свадебное приглашение">
     <button id="envelope-trigger" class="fullscreen-envelope" type="button" aria-label="Нажмите на конверт, чтобы открыть его">
-      <!-- Нижняя/боковые створки хлопкового конверта на весь экран -->
+      <!-- Нижние и боковые створки хлопкового конверта -->
       <div class="fs-env-bottom">
         <svg viewBox="0 0 400 700" preserveAspectRatio="none" aria-hidden="true">
           <defs>
@@ -33,18 +33,16 @@
               <stop offset="100%" stop-color="rgba(54,34,20,0.06)" />
             </linearGradient>
           </defs>
-          <!-- Левая и правая створки -->
           <polygon points="0,330 200,455 0,700" fill="url(#fsCottonBottom)" />
           <polygon points="0,330 200,455 0,700" fill="url(#fsShadeLeft)" />
           <polygon points="400,330 200,455 400,700" fill="url(#fsCottonBottom)" />
           <polygon points="400,330 200,455 400,700" fill="url(#fsShadeLeft)" />
-          <!-- Нижняя створка -->
           <polygon points="0,700 200,430 400,700" fill="url(#fsCottonBottom)" />
           <polygon points="0,700 200,430 400,700" fill="url(#fsShadeBottom)" />
         </svg>
       </div>
 
-      <!-- Верхний клапан конверта с заголовком -->
+      <!-- Верхний клапан конверта с размашистым заголовком -->
       <div class="fs-env-top">
         <svg viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true">
           <defs>
@@ -63,7 +61,7 @@
         </div>
       </div>
 
-      <!-- Крупная объёмная сургучная печать А&Н по центру стыка -->
+      <!-- Сургучная печать А&Н -->
       <div class="fs-wax-seal" aria-hidden="true">
         <img src="assets/wax-seal-an.jpg" alt="Сургучная печать А&Н" />
       </div>
@@ -72,12 +70,7 @@
     </button>
   </div>
 
-  <!-- Плавающие элементы управления -->
-  <button id="music-fab" class="music-fab is-hidden" type="button" aria-label="Управление музыкой" title="Включить / выключить музыку">
-    <span class="music-fab-icon" aria-hidden="true">♪</span>
-    <span class="music-fab-label">Звук</span>
-  </button>
-
+  <!-- Плавающая кнопка «Ответить на приглашение» (появляется при скролле) -->
   <a id="floating-rsvp-btn" class="floating-rsvp is-hidden" href="#rsvp">
     Ответить на приглашение
   </a>
@@ -85,19 +78,18 @@
   <!-- ==================== ОСНОВНОЙ САЙТ ==================== -->
   <main class="invite-page">
 
-    <!-- 2. 3D HERO: ШЁЛК ЭСПРЕССО + ЦВЕТЫ НА ФОНЕ + ПАРЯЩИЕ ФОТО + ВТОРОЙ КОНВЕРТ -->
+    <!-- 2. ПЕРВЫЙ ЭКРАН: ШЁЛК ЭСПРЕССО, ПОЛАРОИДЫ И ОТКРЫТЫЙ КОНВЕРТ С ПРИГЛАШЕНИЕМ -->
     <section id="hero" class="hero-3d-section">
-      <!-- Глубокий 3D-фон с цветами и шёлком эспрессо -->
       <div class="hero-3d-bg" id="hero-3d-bg" aria-hidden="true"></div>
       <div class="hero-3d-vignette" aria-hidden="true"></div>
 
       <div class="hero-3d-inner">
         <div class="hero-top-meta">
-          <span>wedding day</span>
+          <span>День свадьбы</span>
           <span>07 · 05 · 2027</span>
         </div>
 
-        <!-- 3D коллаж с полароидом (легкий параллакс при скролле) -->
+        <!-- Коллаж из двух парящих снимков -->
         <div class="hero-polaroid-cluster" id="hero-polaroid-cluster">
           <figure class="hero-polaroid hero-polaroid-main">
             <img src="assets/couple-moment-1.jpg" alt="Андрей и Наталья" />
@@ -112,28 +104,9 @@
           <span class="name-amp">&amp; Наталья</span>
         </h1>
 
-        <p class="hero-3d-place">г. Рязань · Ресторан «Каприз»</p>
+        <p class="hero-3d-place">г. Рязань · 7 мая 2027 года</p>
 
-        <!-- Круглая кнопка музыки с вращающимся текстом (из Макет №6) -->
-        <div class="hero-music-row">
-          <button id="hero-music-btn" class="music-disc music-disc-light" type="button" aria-label="Включить или поставить на паузу музыку">
-            <svg class="music-ring-svg" viewBox="0 0 120 120" aria-hidden="true">
-              <defs>
-                <path id="musicTextPath" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
-              </defs>
-              <text>
-                <textPath href="#musicTextPath" startOffset="0%">
-                  • включить музыку • включить музыку •
-                </textPath>
-              </text>
-            </svg>
-            <span class="music-disc-core">
-              <span id="hero-play-icon">❚❚</span>
-            </span>
-          </button>
-        </div>
-
-        <!-- Второй открытый 3D-конверт внизу Hero (как в Макет №11) -->
+        <!-- Открытый конверт: при нажатии карточка полностью выезжает по центру -->
         <div class="hero-bottom-envelope-zone">
           <div class="curly-arrow-hint" id="hero-card-hint">
             <span>Нажмите на конверт</span>
@@ -148,7 +121,7 @@
             <div class="open-env-card">
               <h2 id="greeting-title" class="open-card-title">Дорогие гости!</h2>
               <p class="open-card-text">
-                С трепетом и радостью приглашаем вас разделить с нами самый важный день нашей жизни — день нашей свадьбы 7 мая 2027 года.
+                С радостью приглашаем вас разделить с нами самый важный день — нашу свадьбу 7 мая 2027 года.
               </p>
               <span class="open-card-sign">С любовью, Андрей и Наталья</span>
             </div>
@@ -158,9 +131,8 @@
       </div>
     </section>
 
-    <!-- 3. КАЛЕНДАРЬ МАЯ 2027 + КНОПКА В КАЛЕНДАРЬ (скруглённая карточка над 3D-слоем) -->
+    <!-- 3. КАЛЕНДАРЬ МАЯ 2027 -->
     <section id="calendar" class="section sheet-section calendar-section">
-      <!-- Деликатная ботаника с лёгким скролл-параллаксом -->
       <svg class="botanical-parallax botanical-left" data-parallax="0.12" viewBox="0 0 180 240" fill="none" aria-hidden="true">
         <path d="M20 220C55 170 80 115 95 45" stroke="#A89179" stroke-width="1.1" opacity="0.45"/>
         <path d="M62 148C38 142 22 126 24 108C42 112 58 128 62 148Z" stroke="#6B4226" stroke-width="1" opacity="0.4"/>
@@ -178,7 +150,7 @@
           <span></span>
         </div>
 
-        <p class="eyebrow prx-split" data-split="left">SAVE THE DATE</p>
+        <p class="eyebrow prx-split" data-split="left">СОХРАНИТЕ ДАТУ</p>
         <h2 class="section-title reveal-zoom">МАЙ 2027</h2>
 
         <div class="calendar-card reveal">
@@ -203,16 +175,16 @@
 
         <div class="calendar-actions reveal">
           <a id="google-cal-btn" class="btn btn-outline" target="_blank" rel="noopener noreferrer" href="#">
-            + Google Календарь
+            + Добавить в онлайн-календарь
           </a>
           <button id="ics-cal-btn" class="btn btn-outline" type="button">
-            + Apple / iPhone (.ics)
+            + Сохранить в телефон
           </button>
         </div>
       </div>
     </section>
 
-    <!-- 4. МЕСТО ПРОВЕДЕНИЯ (с кинематографическим zoomin фото и меняющимися силуэтами) -->
+    <!-- 4. МЕСТО ПРОВЕДЕНИЯ -->
     <section id="venue" class="section venue-section">
       <svg class="botanical-parallax botanical-right floral-morph" data-parallax="-0.14" data-rotate="12" viewBox="0 0 200 260" fill="none" aria-hidden="true">
         <path d="M180 20C140 65 118 125 102 220" stroke="#6B4226" stroke-width="1.2" opacity="0.4"/>
@@ -221,13 +193,13 @@
         <circle cx="94" cy="186" r="14" stroke="#A89179" stroke-width="1" opacity="0.4"/>
       </svg>
       <div class="container">
-        <p class="eyebrow prx-split" data-split="right">LOCATION</p>
+        <p class="eyebrow prx-split" data-split="right">ЛОКАЦИЯ</p>
         <h2 class="section-title reveal-zoom">МЕСТО ПРОВЕДЕНИЯ</h2>
 
         <div class="venue-showcase">
           <div class="venue-photo-card">
             <div class="photo-zoom-frame">
-              <img src="assets/venue-banquet.jpg" alt="Праздничный ужин при свечах в ресторане Каприз" loading="lazy" />
+              <img src="assets/venue-banquet.jpg" alt="Праздничный ужин в ресторане Каприз" loading="lazy" />
             </div>
             <a
               class="map-circle-btn reveal"
@@ -243,7 +215,7 @@
             <h3 class="venue-name">Ресторан «Каприз»</h3>
             <p class="venue-address">г. Рязань, ул. Ленина, 43</p>
             <p class="venue-note">
-              Уютный зал в центре города, где нас ждёт тёплый весенний ужин при свечах.
+              Уютный зал в центре города, где нас ждёт тёплый весенний ужин.
             </p>
             <a
               class="text-link"
@@ -258,7 +230,7 @@
       </div>
     </section>
 
-    <!-- 5. СКВОЗНАЯ 3D-АПЕРТУРА (из Макет №7: парящее фото при скролле) -->
+    <!-- 5. СКВОЗНАЯ АПЕРТУРА ПРИ ПРОКРУТКЕ -->
     <div class="scroll-aperture" aria-hidden="true">
       <div class="aperture-photo" id="aperture-photo"></div>
       <div class="aperture-overlay">
@@ -266,29 +238,29 @@
       </div>
     </div>
 
-    <!-- 6. ПРОГРАММА ДНЯ (ТАЙМИНГ) -->
+    <!-- 6. ПРОГРАММА ДНЯ -->
     <section id="timing" class="section sheet-section timing-section">
       <div class="container container-narrow">
         <div class="timing-card reveal">
-          <p class="eyebrow">TIMING</p>
+          <p class="eyebrow">РАСПИСАНИЕ</p>
           <h2 class="section-title reveal-zoom">ПРОГРАММА ДНЯ</h2>
-          <p class="timing-draft-note">Ориентировочное расписание (уточним ближе к дате)</p>
+          <p class="timing-draft-note">Ориентировочное расписание (детали уточним ближе к дате)</p>
 
           <ul class="timeline-list">
             <li class="timeline-item reveal">
               <div class="timeline-icon" aria-hidden="true">🥂</div>
               <div class="timeline-content">
-                <span class="timeline-time reveal-zoom">17:00 — 18:00</span>
+                <span class="timeline-time reveal-zoom">17:00</span>
                 <h3 class="timeline-heading">Сбор гостей</h3>
-                <p class="timeline-desc">Встречаемся в ресторане, обнимаемся, делаем первые кадры и настраиваемся на праздник.</p>
+                <p class="timeline-desc">Встречаемся в ресторане, обнимаемся и делаем первые памятные кадры.</p>
               </div>
             </li>
             <li class="timeline-item reveal">
-              <div class="timeline-icon" aria-hidden="true">🕯️</div>
+              <div class="timeline-icon" aria-hidden="true">🍽️</div>
               <div class="timeline-content">
-                <span class="timeline-time reveal-zoom">18:00</span>
+                <span class="timeline-time reveal-zoom">17:15</span>
                 <h3 class="timeline-heading">Праздничный ужин</h3>
-                <p class="timeline-desc">Тёплые тосты, вкусная кухня, смех и душевные разговоры за одним столом.</p>
+                <p class="timeline-desc">Начало застолья: тёплые тосты, вкусная кухня, смех и душевные разговоры за одним столом.</p>
               </div>
             </li>
             <li class="timeline-item reveal">
@@ -304,9 +276,8 @@
       </div>
     </section>
 
-    <!-- 7. МГНОВЕНИЯ (СБАЛАНСИРОВАННЫЙ ФОТОКОЛЛАЖ С ZOOM-IN, ПАРАЛЛАКСОМ И ЛАЙТБОКСОМ) -->
+    <!-- 7. МГНОВЕНИЯ (ФОТОКОЛЛАЖ С ЛАЙТБОКСОМ) -->
     <section id="moments" class="section moments-section">
-      <!-- Движущийся фон с мягкими цветами и силуэтами -->
       <div class="moments-bg-layer" id="moments-bg-layer" aria-hidden="true"></div>
       <svg class="botanical-parallax botanical-left floral-morph" data-parallax="0.16" data-rotate="-14" viewBox="0 0 180 240" fill="none" aria-hidden="true">
         <path d="M18 220C52 162 82 102 98 32" stroke="#6B4226" stroke-width="1.2" opacity="0.38"/>
@@ -314,7 +285,7 @@
         <path d="M84 82C106 72 126 78 136 94C116 102 96 96 84 82Z" stroke="#6B4226" stroke-width="1.1" opacity="0.42"/>
       </svg>
       <div class="container">
-        <p class="eyebrow prx-split" data-split="left">OUR MOMENTS</p>
+        <p class="eyebrow prx-split" data-split="left">НАШИ КАДРЫ</p>
         <h2 class="section-title reveal-zoom">МГНОВЕНИЯ</h2>
         <p class="section-subtitle reveal">Несколько тёплых кадров о нас. Нажмите на фото, чтобы рассмотреть ближе.</p>
 
@@ -332,81 +303,94 @@
       </div>
     </section>
 
-    <!-- 8. ДРЕСС-КОД + ПООЧЕРЁДНЫЙ ВЫЕЗД ОТТЕНКОВ (как в Макет №7) -->
+    <!-- 8. ДРЕСС-КОД (ТОЛЬКО ЦВЕТОВАЯ ГАММА) -->
     <section id="dresscode" class="section dresscode-section">
       <div class="container container-narrow">
-        <p class="eyebrow prx-split" data-split="right">DRESS CODE</p>
+        <p class="eyebrow prx-split" data-split="right">ПАЛИТРА ВЕЧЕРА</p>
         <h2 class="section-title reveal-zoom">ДРЕСС-КОД</h2>
         <p class="section-subtitle reveal">
-          Нам будет очень приятно, если при выборе нарядов вы поддержите тёплую палитру нашего вечера — оттенки эспрессо, карамели, мокко и сливок.
+          Нам будет очень приятно, если при выборе нарядов вы поддержите тёплую цветовую гамму нашего вечера — оттенки эспрессо, каштана, мокко, шампаня и молочного.
         </p>
 
         <div class="palette-swatches" id="palette-swatches" aria-label="Цветовая палитра свадьбы">
-          <button class="swatch swatch-stagger" type="button" style="--swatch: #362214; --stagger: 0ms">
+          <button class="swatch swatch-stagger" type="button" style="--swatch: #362214;">
             <span class="swatch-dot"></span>
             <span class="swatch-name">Эспрессо</span>
           </button>
-          <button class="swatch swatch-stagger" type="button" style="--swatch: #6B4226; --stagger: 120ms">
+          <button class="swatch swatch-stagger" type="button" style="--swatch: #6B4226;">
             <span class="swatch-dot"></span>
             <span class="swatch-name">Каштан</span>
           </button>
-          <button class="swatch swatch-stagger" type="button" style="--swatch: #A89179; --stagger: 240ms">
+          <button class="swatch swatch-stagger" type="button" style="--swatch: #A89179;">
             <span class="swatch-dot"></span>
             <span class="swatch-name">Мокко</span>
           </button>
-          <button class="swatch swatch-stagger" type="button" style="--swatch: #E8DAC6; --stagger: 360ms">
+          <button class="swatch swatch-stagger" type="button" style="--swatch: #E8DAC6;">
             <span class="swatch-dot"></span>
             <span class="swatch-name">Шампань</span>
           </button>
-          <button class="swatch swatch-stagger" type="button" style="--swatch: #FAF7F2; --stagger: 480ms">
+          <button class="swatch swatch-stagger" type="button" style="--swatch: #FAF7F2;">
             <span class="swatch-dot swatch-dot-light"></span>
             <span class="swatch-name">Молочный</span>
           </button>
         </div>
-
-        <div class="dresscode-notes reveal">
-          <div class="dresscode-note-card">
-            <h3>Для дам</h3>
-            <p>Вечерние или коктейльные платья в бежевых, кремовых, карамельных и шоколадных тонах.</p>
-          </div>
-          <div class="dresscode-note-card">
-            <h3>Для мужчин</h3>
-            <p>Классические костюмы или сочетание брюк с пиджаком/рубашкой в тёмно-коричневой, песочной или молочной гамме.</p>
-          </div>
-        </div>
       </div>
     </section>
 
-    <!-- 9. ДЕТАЛИ И ПЕРСОНАЛЬНОЕ УСЛОВИЕ ПРО ДЕТЕЙ -->
-    <section id="details" class="section details-section">
-      <div class="container container-narrow">
-        <p class="eyebrow">DETAILS</p>
-        <h2 class="section-title reveal-zoom">ВАЖНЫЕ ДЕТАЛИ</h2>
-
-        <div id="kids-policy-card" class="vellum-details-card reveal">
-          <span id="kids-badge" class="details-badge">Формат вечера 18+</span>
-          <h3 id="kids-title" class="details-heading">Атмосфера для взрослых</h3>
-          <p id="kids-copy" class="details-copy">
-            Мы очень любим ваших малышей, но формат нашего вечернего торжества предполагает отдых без детей. Надеемся на ваше понимание и будем рады, если этот вечер вы посвятите себе и нашему празднику.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 10. АНКЕТА ГОСТЯ (RSVP -> GOOGLE ТАБЛИЦА) -->
+    <!-- 9. АНКЕТА ГОСТЯ (ОТПРАВКА В SUPABASE) -->
     <section id="rsvp" class="section rsvp-section">
       <div class="container container-narrow">
-        <p class="eyebrow">RSVP</p>
+        <p class="eyebrow">ПОДТВЕРЖДЕНИЕ</p>
         <h2 class="section-title reveal-zoom">АНКЕТА ГОСТЯ</h2>
         <p class="section-subtitle reveal">
           Пожалуйста, подтвердите своё присутствие до <strong>15 апреля 2027 года</strong>.
-          Если вы идёте парой, заполните анкету отдельно за каждого гостя.
+          Укажите точные имя и фамилию — они понадобятся для именных карточек на столах.
         </p>
 
         <form id="rsvp-form" class="rsvp-form reveal">
+          <!-- Выбор формата приглашения: один гость или пара -->
           <div class="form-group">
-            <label for="guest-name-input">Ваше имя и фамилия *</label>
-            <input id="guest-name-input" name="name" type="text" placeholder="Например: Иван Иванов" required />
+            <span class="form-label">Вы будете на свадьбе один или парой? *</span>
+            <div class="radio-pills">
+              <label class="radio-pill">
+                <input type="radio" name="party_type" value="single" checked />
+                <span>Приду один / одна</span>
+              </label>
+              <label class="radio-pill">
+                <input type="radio" name="party_type" value="pair" />
+                <span>Придём парой (2 гостя)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Гость 1: обязательные Имя и Фамилия -->
+          <div class="guest-fields-card">
+            <span class="guest-fields-title" id="guest-1-heading">Ваши данные *</span>
+            <div class="name-pair-grid">
+              <div class="form-group">
+                <label for="guest-1-first">Имя *</label>
+                <input id="guest-1-first" name="guest_1_first" type="text" placeholder="Например: Иван" required />
+              </div>
+              <div class="form-group">
+                <label for="guest-1-last">Фамилия *</label>
+                <input id="guest-1-last" name="guest_1_last" type="text" placeholder="Например: Иванов" required />
+              </div>
+            </div>
+          </div>
+
+          <!-- Гость 2: обязательные Имя и Фамилия при выборе пары -->
+          <div id="guest-2-block" class="guest-fields-card is-hidden">
+            <span class="guest-fields-title">Данные второго гостя *</span>
+            <div class="name-pair-grid">
+              <div class="form-group">
+                <label for="guest-2-first">Имя второго гостя *</label>
+                <input id="guest-2-first" name="guest_2_first" type="text" placeholder="Например: Мария" />
+              </div>
+              <div class="form-group">
+                <label for="guest-2-last">Фамилия второго гостя *</label>
+                <input id="guest-2-last" name="guest_2_last" type="text" placeholder="Например: Петрова" />
+              </div>
+            </div>
           </div>
 
           <div class="form-group">
@@ -438,8 +422,19 @@
               <label class="check-pill"><input type="checkbox" name="drinks" value="Коньяк" /><span>Коньяк</span></label>
               <label class="check-pill"><input type="checkbox" name="drinks" value="Водка" /><span>Водка</span></label>
               <label class="check-pill"><input type="checkbox" name="drinks" value="Безалкогольные" /><span>Безалкогольные</span></label>
-              <label class="check-pill"><input type="checkbox" name="drinks" value="Пью всё" /><span>На ваш вкус</span></label>
+              <label class="check-pill"><input type="checkbox" name="drinks" value="На ваш вкус" /><span>На ваш вкус</span></label>
             </div>
+          </div>
+
+          <!-- Пожелания по сухости вина / игристого -->
+          <div class="form-group">
+            <label for="wine-preference-input">Пожелания по сухости вина или игристого</label>
+            <input
+              id="wine-preference-input"
+              name="wine_preference"
+              type="text"
+              placeholder="Например: сухое, полусухое, полусладкое, брют"
+            />
           </div>
 
           <button id="rsvp-submit-btn" class="btn btn-primary btn-full" type="submit">
@@ -456,23 +451,21 @@
       </div>
     </section>
 
-    <!-- 11. ОБЩАЯ ГРУППА TELEGRAM ДЛЯ ОБМЕНА ФОТО -->
+    <!-- 10. ОБЩИЙ ФОТОАЛЬБОМ И ОБМЕН СНИМКАМИ -->
     <section id="photo-chat" class="section chat-section">
       <div class="container container-narrow">
         <div class="chat-card reveal">
-          <p class="eyebrow">PHOTO CHAT</p>
-          <h2 class="chat-title">Общий фотоальбом в Telegram</h2>
+          <p class="eyebrow">ОБЩИЙ АЛЬБОМ</p>
+          <h2 class="chat-title">Фотографии с нашего праздника</h2>
           <p class="chat-copy">
-            Вступайте в нашу общую группу в Telegram — здесь после свадьбы можно будет поделиться фотографиями и видео, которые у вас получатся, и сохранить тёплые кадры с праздника.
+            Ближе к дате свадьбы здесь появится удобная единая ссылка на общий фотоальбом — чтобы каждый гость смог без лишних приложений посмотреть снимки и поделиться своими кадрами.
           </p>
-          <a id="telegram-chat-link" class="btn btn-primary" href="https://t.me/" target="_blank" rel="noopener noreferrer">
-            Вступить в группу Telegram
-          </a>
+          <span class="chat-pending-badge">Ссылка откроется ближе к 7 мая 2027</span>
         </div>
       </div>
     </section>
 
-    <!-- 12. ФИНАЛЬНЫЙ БЛОК: СХОДЯЩАЯСЯ МОНОГРАММА А & Н (из Макет №7) + ТАЙМЕР -->
+    <!-- 11. ФИНАЛЬНЫЙ БЛОК: МОНОГРАММА А & Н И ОБРАТНЫЙ ОТСЧЁТ -->
     <footer class="footer-section">
       <div class="container container-narrow">
         <div class="footer-monogram-converge" id="footer-converge">
@@ -502,23 +495,23 @@
         </div>
         <p class="footer-names">Андрей &amp; Наталья · 07.05.2027</p>
 
-        <!-- Удобный переключатель для теста персональных ссылок -->
+        <!-- Переключатель для теста персональных ссылок (убрать перед рассылкой гостям) -->
         <div class="demo-switcher">
           <span>Тест персональных ссылок:</span>
-          <button type="button" class="demo-btn" data-demo-url="?">Обычный гость (без детей)</button>
-          <button type="button" class="demo-btn" data-demo-url="?guest=Иван%20и%20Мария&kids=1">Семья с детьми</button>
+          <button type="button" class="demo-btn" data-demo-url="?">Обычное приглашение</button>
+          <button type="button" class="demo-btn" data-demo-url="?guest=Иван%20и%20Мария&pair=1">На пару (Иван и Мария)</button>
           <button type="button" class="demo-btn" data-demo-url="?guest=Алексей">Именной (Алексей)</button>
         </div>
       </div>
     </footer>
   </main>
 
-  <!-- Лайтбокс для фото -->
+  <!-- Лайтбокс для просмотра фотографий -->
   <div id="lightbox" class="lightbox is-hidden" role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
     <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Закрыть">×</button>
     <img id="lightbox-img" src="" alt="" />
   </div>
 
-  <script src="script.js?v=8"></script>
+  <script src="script.js?v=9"></script>
 </body>
 </html>

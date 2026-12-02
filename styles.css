@@ -10,7 +10,7 @@
 
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-script: 'Marck Script', cursive;
+  --font-script: 'Great Vibes', 'Cormorant Garamond', cursive;
 }
 
 *, *::before, *::after {
@@ -103,17 +103,18 @@ body.splash-locked {
 
 .fs-env-title-wrap {
   position: absolute;
-  top: 15%;
-  left: 20px;
-  right: 20px;
+  top: 12%;
+  left: 16px;
+  right: 16px;
   text-align: center;
 }
 
 .fs-env-guest {
   margin: 0 0 10px;
   font-family: var(--font-sans);
-  font-size: 13px;
-  letter-spacing: 0.22em;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--chestnut);
 }
@@ -122,8 +123,9 @@ body.splash-locked {
   margin: 0;
   font-family: var(--font-script);
   font-weight: 400;
-  font-size: clamp(46px, 12vw, 58px);
-  line-height: 1.05;
+  font-size: clamp(54px, 14.5vw, 72px);
+  line-height: 1.04;
+  letter-spacing: 0.01em;
   color: var(--espresso);
 }
 
@@ -136,7 +138,7 @@ body.splash-locked {
   margin: 0;
   text-align: center;
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 14.5px;
   line-height: 1.45;
   color: var(--espresso);
   opacity: 0.88;
@@ -297,8 +299,7 @@ body.splash-locked {
 .hero-3d-section.is-entered .hero-polaroid-cluster { transition-delay: 0.35s; }
 .hero-3d-section.is-entered .hero-3d-names { transition-delay: 0.6s; }
 .hero-3d-section.is-entered .hero-3d-place { transition-delay: 0.78s; }
-.hero-3d-section.is-entered .hero-music-row { transition-delay: 0.95s; }
-.hero-3d-section.is-entered .hero-bottom-envelope-zone { transition-delay: 1.15s; }
+.hero-3d-section.is-entered .hero-bottom-envelope-zone { transition-delay: 0.98s; }
 
 .hero-top-meta {
   width: 100%;
@@ -428,13 +429,13 @@ body.splash-locked {
   font-size: 12px;
 }
 
-/* Второй открытый конверт внизу Hero — крупный, без скачков макета */
+/* Второй открытый конверт внизу Hero — карточка полностью выезжает по центру без скачков макета */
 .hero-bottom-envelope-zone {
   position: relative;
   width: 100%;
   max-width: 360px;
-  margin-top: 10px;
-  padding-top: 90px;
+  margin-top: 8px;
+  padding-top: 155px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -442,7 +443,7 @@ body.splash-locked {
 
 .curly-arrow-hint {
   position: absolute;
-  top: 8px;
+  top: 70px;
   right: 12px;
   display: flex;
   flex-direction: column;
@@ -495,42 +496,48 @@ body.splash-locked {
   position: absolute;
   left: 14px;
   right: 14px;
-  bottom: 14px;
-  min-height: 170px;
+  bottom: 16px;
+  min-height: 158px;
   background: url('assets/cotton-paper.jpg') center/cover no-repeat;
   border: 1px solid rgba(107, 66, 38, 0.25);
   border-radius: 6px;
-  padding: 22px 20px;
+  padding: 18px 18px;
   color: var(--espresso);
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
   z-index: 2;
-  transform: translateY(-6px);
+  transform: translateY(-4px);
   transition: transform 1.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .hero-open-envelope.is-card-out .open-env-card {
-  transform: translateY(-108px);
+  transform: translateY(-154px);
 }
 
 .open-card-title {
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   font-family: var(--font-script);
-  font-size: 30px;
+  font-size: 32px;
   font-weight: 400;
+  line-height: 1.05;
   color: var(--espresso);
 }
 
 .open-card-text {
   margin: 0 0 10px;
-  font-size: 13.5px;
-  line-height: 1.55;
+  font-size: 13px;
+  line-height: 1.5;
   color: var(--espresso);
 }
 
 .open-card-sign {
   font-family: var(--font-script);
-  font-size: 20px;
+  font-size: 22px;
+  line-height: 1.1;
   color: var(--chestnut);
 }
 
@@ -1062,81 +1069,43 @@ body.splash-locked {
   color: var(--text-muted);
 }
 
-.dresscode-notes {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 14px;
-}
-
-@media (min-width: 540px) {
-  .dresscode-notes {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-.dresscode-note-card {
-  background: var(--white);
-  border: 1px solid var(--border-soft);
-  border-radius: 16px;
-  padding: 20px;
-  text-align: center;
-}
-
-.dresscode-note-card h3 {
-  margin: 0 0 6px;
-  font-family: var(--font-script);
-  font-size: 24px;
-  font-weight: 400;
-  color: var(--chestnut);
-}
-
-.dresscode-note-card p {
-  margin: 0;
-  font-size: 13px;
-  color: var(--text-muted);
-}
-
-/* ==================== 9. ДЕТАЛИ (ДЕТИ) ==================== */
-.vellum-details-card {
-  background: rgba(232, 218, 198, 0.45);
-  border: 1px solid var(--border-soft);
-  border-radius: 18px;
-  padding: 26px 22px;
-  text-align: center;
-}
-
-.details-badge {
-  display: inline-block;
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: var(--chestnut);
-  color: var(--ivory);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 10px;
-}
-
-.details-heading {
-  margin: 0 0 8px;
-  font-family: var(--font-serif);
-  font-size: 24px;
-  color: var(--espresso);
-}
-
-.details-copy {
-  margin: 0;
-  font-size: 14px;
-  color: var(--text-muted);
-}
-
-/* ==================== 10. АНКЕТА RSVP ==================== */
+/* ==================== 9. АНКЕТА ГОСТЯ (RSVP) ==================== */
 .rsvp-form {
   background: var(--white);
   border: 1px solid var(--border-soft);
   border-radius: 20px;
   padding: 26px 20px;
   box-shadow: 0 12px 32px rgba(54, 34, 20, 0.05);
+}
+
+.guest-fields-card {
+  background: rgba(250, 247, 242, 0.72);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 16px 14px 4px;
+  margin-bottom: 18px;
+}
+
+.guest-fields-title {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--chestnut);
+}
+
+.name-pair-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 12px;
+}
+
+@media (min-width: 500px) {
+  .name-pair-grid {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 .form-group {
@@ -1221,7 +1190,7 @@ body.splash-locked {
   font-size: 20px;
 }
 
-/* ==================== 11. ФОТОЧАТ TELEGRAM ==================== */
+/* ==================== 10. ОБЩИЙ ФОТОАЛЬБОМ ==================== */
 .chat-card {
   background: var(--champagne);
   border-radius: 20px;
@@ -1238,12 +1207,24 @@ body.splash-locked {
 }
 
 .chat-copy {
-  margin: 0 0 20px;
+  margin: 0 0 18px;
   font-size: 14px;
   color: var(--text-muted);
 }
 
-/* ==================== 12. ФУТЕР: ШЁЛК И ЦВЕТЫ ЭСПРЕССО + МОНОГРАММА А & Н + ТАЙМЕР ==================== */
+.chat-pending-badge {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(107, 66, 38, 0.35);
+  background: rgba(250, 247, 242, 0.72);
+  color: var(--chestnut);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+/* ==================== 11. ФУТЕР: ШЁЛК И ЦВЕТЫ ЭСПРЕССО + МОНОГРАММА А & Н + ТАЙМЕР ==================== */
 .footer-section {
   position: relative;
   overflow: hidden;
