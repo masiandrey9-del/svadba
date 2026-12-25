@@ -61,7 +61,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // При нажатии на стартовый конверт сразу включаем музыку и плавно открываем сайт
+  // При нажатии на стартовый конверт:
+  // 1) Мгновенно включаем музыку и запускаем 3D-откидывание верхнего клапана вверх (как в референсе)
+  // 2) Когда клапан раскрыт и показался молочный вкладыш, делаем плавный cross-dissolve прямо в Hero
   trigger.addEventListener('click', () => {
     if (splash.classList.contains('is-opening')) return;
     splash.classList.add('is-opening');
@@ -72,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
       document.body.classList.remove('splash-locked');
       heroSection.classList.add('is-entered');
       handleScrollMotion();
-    }, 1750);
+    }, 1350);
   });
 
   // Нижний открытый конверт на первом экране: плавно выдвигает пригласительную карточку по центру

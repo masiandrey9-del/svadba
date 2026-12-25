@@ -9,61 +9,86 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=9" />
+  <link rel="stylesheet" href="styles.css?v=10" />
 </head>
 <body class="splash-locked">
 
-  <!-- ==================== 1. СТАРТОВЫЙ 3D-КОНВЕРТ ==================== -->
+  <!-- ==================== 1. СТАРТОВЫЙ 3D-КОНВЕРТ (3D-ОТКИДЫВАНИЕ КЛАПАНА + CROSS-DISSOLVE) ==================== -->
   <div id="envelope-splash" class="envelope-splash" role="dialog" aria-label="Открыть свадебное приглашение">
     <button id="envelope-trigger" class="fullscreen-envelope" type="button" aria-label="Нажмите на конверт, чтобы открыть его">
-      <!-- Нижние и боковые створки хлопкового конверта -->
+      <!-- Внутренний молочно-кремовый вкладыш, открывающийся под 3D-клапаном -->
+      <div class="fs-env-liner" aria-hidden="true">
+        <div class="fs-env-liner-inner">
+          <span class="fs-liner-monogram">А &amp; Н</span>
+          <span class="fs-liner-date">07 · 05 · 2027</span>
+        </div>
+      </div>
+
+      <!-- Боковые створки и нижний арочный карман хлопкового конверта -->
       <div class="fs-env-bottom">
         <svg viewBox="0 0 400 700" preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <pattern id="fsCottonBottom" patternUnits="userSpaceOnUse" width="400" height="700">
               <image href="assets/cotton-paper.jpg" x="0" y="0" width="400" height="700" preserveAspectRatio="xMidYMid slice" />
             </pattern>
-            <linearGradient id="fsShadeLeft" x1="0" y1="0" x2="1" y2="0.5">
-              <stop offset="0%" stop-color="rgba(54,34,20,0.03)" />
-              <stop offset="100%" stop-color="rgba(54,34,20,0.10)" />
+            <linearGradient id="fsShadeLeft" x1="0" y1="0" x2="1" y2="0.4">
+              <stop offset="0%" stop-color="rgba(54,34,20,0.06)" />
+              <stop offset="100%" stop-color="rgba(54,34,20,0.16)" />
+            </linearGradient>
+            <linearGradient id="fsShadeRight" x1="1" y1="0" x2="0" y2="0.4">
+              <stop offset="0%" stop-color="rgba(54,34,20,0.06)" />
+              <stop offset="100%" stop-color="rgba(54,34,20,0.16)" />
             </linearGradient>
             <linearGradient id="fsShadeBottom" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="rgba(54,34,20,0.12)" />
-              <stop offset="22%" stop-color="rgba(54,34,20,0.02)" />
-              <stop offset="100%" stop-color="rgba(54,34,20,0.06)" />
+              <stop offset="0%" stop-color="rgba(54,34,20,0.16)" />
+              <stop offset="28%" stop-color="rgba(54,34,20,0.04)" />
+              <stop offset="100%" stop-color="rgba(54,34,20,0.12)" />
             </linearGradient>
-          </defs>
-          <polygon points="0,330 200,455 0,700" fill="url(#fsCottonBottom)" />
-          <polygon points="0,330 200,455 0,700" fill="url(#fsShadeLeft)" />
-          <polygon points="400,330 200,455 400,700" fill="url(#fsCottonBottom)" />
-          <polygon points="400,330 200,455 400,700" fill="url(#fsShadeLeft)" />
-          <polygon points="0,700 200,430 400,700" fill="url(#fsCottonBottom)" />
-          <polygon points="0,700 200,430 400,700" fill="url(#fsShadeBottom)" />
-        </svg>
-      </div>
-
-      <!-- Верхний клапан конверта с размашистым заголовком -->
-      <div class="fs-env-top">
-        <svg viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <pattern id="fsCottonTop" patternUnits="userSpaceOnUse" width="400" height="500">
-              <image href="assets/cotton-paper.jpg" x="0" y="0" width="400" height="700" preserveAspectRatio="xMidYMid slice" />
-            </pattern>
-            <filter id="fsTopShadow" x="-10%" y="-10%" width="120%" height="130%">
-              <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#2b190d" flood-opacity="0.22" />
+            <filter id="fsPocketShadow" x="-10%" y="-15%" width="120%" height="130%">
+              <feDropShadow dx="0" dy="-6" stdDeviation="8" flood-color="#2b190d" flood-opacity="0.18" />
             </filter>
           </defs>
-          <path d="M0,0 L400,0 L400,295 L224,448 Q200,468 176,448 L0,295 Z" fill="url(#fsCottonTop)" filter="url(#fsTopShadow)" />
+          <!-- Левая диагональная створка -->
+          <polygon points="0,120 198,430 0,700" fill="url(#fsCottonBottom)" />
+          <polygon points="0,120 198,430 0,700" fill="url(#fsShadeLeft)" />
+          <!-- Правая диагональная створка -->
+          <polygon points="400,120 202,430 400,700" fill="url(#fsCottonBottom)" />
+          <polygon points="400,120 202,430 400,700" fill="url(#fsShadeRight)" />
+          <!-- Нижний карман с плавной выпуклой аркой (как в референсе) -->
+          <path d="M0,700 L0,492 L114,424 Q200,362 286,424 L400,492 L400,700 Z" fill="url(#fsCottonBottom)" filter="url(#fsPocketShadow)" />
+          <path d="M0,700 L0,492 L114,424 Q200,362 286,424 L400,492 L400,700 Z" fill="url(#fsShadeBottom)" />
         </svg>
-        <div class="fs-env-title-wrap">
-          <p id="envelope-guest-name" class="fs-env-guest"></p>
-          <h1 class="fs-env-title">Свадебное<br />приглашение</h1>
-        </div>
       </div>
 
-      <!-- Сургучная печать А&Н -->
-      <div class="fs-wax-seal" aria-hidden="true">
-        <img src="assets/wax-seal-an.jpg" alt="Сургучная печать А&Н" />
+      <!-- Верхний 3D-клапан конверта с округлым U-образным кончиком и печатью -->
+      <div class="fs-env-top">
+        <div class="fs-env-top-front">
+          <svg viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <pattern id="fsCottonTop" patternUnits="userSpaceOnUse" width="400" height="500">
+                <image href="assets/cotton-paper.jpg" x="0" y="0" width="400" height="700" preserveAspectRatio="xMidYMid slice" />
+              </pattern>
+              <linearGradient id="fsTopVignette" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="rgba(54,34,20,0.03)" />
+                <stop offset="82%" stop-color="rgba(54,34,20,0.02)" />
+                <stop offset="100%" stop-color="rgba(54,34,20,0.14)" />
+              </linearGradient>
+              <filter id="fsTopShadow" x="-10%" y="-10%" width="120%" height="135%">
+                <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#231208" flood-opacity="0.28" />
+              </filter>
+            </defs>
+            <path d="M0,0 L400,0 L400,228 L256,412 Q200,478 144,412 L0,228 Z" fill="url(#fsCottonTop)" filter="url(#fsTopShadow)" />
+            <path d="M0,0 L400,0 L400,228 L256,412 Q200,478 144,412 L0,228 Z" fill="url(#fsTopVignette)" />
+          </svg>
+          <div class="fs-env-title-wrap">
+            <p id="envelope-guest-name" class="fs-env-guest"></p>
+            <h1 class="fs-env-title">Свадебное<br />приглашение</h1>
+          </div>
+          <!-- Сургучная печать А&Н закреплена у округлого кончика клапана -->
+          <div class="fs-wax-seal" aria-hidden="true">
+            <img src="assets/wax-seal-an.jpg" alt="Сургучная печать А&Н" />
+          </div>
+        </div>
       </div>
 
       <p class="fs-env-hint">Нажмите на конверт,<br />чтобы открыть его</p>
@@ -92,10 +117,10 @@
         <!-- Коллаж из двух парящих снимков -->
         <div class="hero-polaroid-cluster" id="hero-polaroid-cluster">
           <figure class="hero-polaroid hero-polaroid-main">
-            <img src="assets/couple-moment-1.jpg" alt="Андрей и Наталья" />
+            <img src="assets/couple-moment-1.jpg?v=10" alt="Андрей и Наталья" />
           </figure>
           <figure class="hero-polaroid hero-polaroid-side">
-            <img src="assets/couple-moment-2.jpg" alt="Детали образа" />
+            <img src="assets/couple-moment-2.jpg?v=10" alt="Андрей и Наталья — нежный момент" />
           </figure>
         </div>
 
@@ -290,14 +315,14 @@
         <p class="section-subtitle reveal">Несколько тёплых кадров о нас. Нажмите на фото, чтобы рассмотреть ближе.</p>
 
         <div class="moments-grid">
-          <button class="moment-tile moment-hero photo-zoom-frame" type="button" data-lightbox-src="assets/couple-moment-1.jpg" data-lightbox-alt="Андрей и Наталья — прогулка">
-            <img src="assets/couple-moment-1.jpg" alt="Андрей и Наталья — прогулка" loading="lazy" />
+          <button class="moment-tile moment-hero photo-zoom-frame" type="button" data-lightbox-src="assets/couple-moment-1.jpg?v=10" data-lightbox-alt="Андрей и Наталья">
+            <img src="assets/couple-moment-1.jpg?v=10" alt="Андрей и Наталья" loading="lazy" />
           </button>
-          <button class="moment-tile photo-zoom-frame" type="button" data-lightbox-src="assets/couple-moment-2.jpg" data-lightbox-alt="Детали образа и букет">
-            <img src="assets/couple-moment-2.jpg" alt="Детали образа и букет" loading="lazy" />
+          <button class="moment-tile photo-zoom-frame" type="button" data-lightbox-src="assets/couple-moment-2.jpg?v=10" data-lightbox-alt="Андрей и Наталья — нежное мгновение">
+            <img src="assets/couple-moment-2.jpg?v=10" alt="Андрей и Наталья — нежное мгновение" loading="lazy" />
           </button>
-          <button class="moment-tile photo-zoom-frame" type="button" data-lightbox-src="assets/venue-banquet.jpg" data-lightbox-alt="Атмосфера ужина">
-            <img src="assets/venue-banquet.jpg" alt="Атмосфера ужина" loading="lazy" />
+          <button class="moment-tile photo-zoom-frame" type="button" data-lightbox-src="assets/couple-moment-3.jpg?v=10" data-lightbox-alt="Андрей и Наталья — вместе">
+            <img src="assets/couple-moment-3.jpg?v=10" alt="Андрей и Наталья — вместе" loading="lazy" />
           </button>
         </div>
       </div>
@@ -512,6 +537,6 @@
     <img id="lightbox-img" src="" alt="" />
   </div>
 
-  <script src="script.js?v=9"></script>
+  <script src="script.js?v=10"></script>
 </body>
 </html>
