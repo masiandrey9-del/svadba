@@ -113,15 +113,15 @@ body.splash-locked {
   color: rgba(107, 66, 38, 0.78);
 }
 
-/* Чёткая классическая заглавная буква «А» (в Great Vibes заглавная «А» похожа на строчную) */
+/* Каллиграфическая заглавная «А» (Pinyon Script — та же каллиграфия пером, что и Great Vibes, но с классической треугольной «А») */
 .cap-initial {
-  font-family: var(--font-serif);
-  font-style: italic;
+  font-family: 'Pinyon Script', var(--font-script);
+  font-style: normal;
   font-weight: 400;
-  font-size: 0.94em;
-  letter-spacing: -0.04em;
+  font-size: 1.06em;
   display: inline-block;
-  margin-right: -0.02em;
+  margin-right: -0.05em;
+  vertical-align: baseline;
 }
 
 .fs-env-left,
