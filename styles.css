@@ -40,7 +40,7 @@ body.splash-locked {
   display: none !important;
 }
 
-/* ==================== 1. ПОЛНОЭКРАННЫЙ 3D КОНВЕРТ (3D-ОТКИДЫВАНИЕ КЛАПАНА + CROSS-DISSOLVE) ==================== */
+/* ==================== 1. ПОЛНОЭКРАННЫЙ 3D КОНВЕРТ (МЕДЛЕННОЕ РАСКРЫТИЕ ВСЕХ 4 СТВОРОК + CROSS-DISSOLVE) ==================== */
 .envelope-splash {
   position: fixed;
   inset: 0;
@@ -49,7 +49,7 @@ body.splash-locked {
   align-items: center;
   justify-content: center;
   background: radial-gradient(circle at 50% 35%, #342114 0%, #1d1109 100%);
-  transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1), visibility 1.05s ease;
+  transition: opacity 1.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 1.55s ease;
 }
 
 .envelope-splash.is-fading {
@@ -71,66 +71,103 @@ body.splash-locked {
   overflow: hidden;
   display: block;
   outline: none;
-  perspective: 1400px;
+  perspective: 1500px;
   box-shadow: 0 0 70px rgba(0, 0, 0, 0.62);
-  transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.95s ease;
+  transition: transform 1.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.45s ease;
 }
 
-/* Внутренняя светлая молочно-кремовая карточка-вкладыш, которая открывается при подъёме клапана */
+/* Внутренняя светлая молочно-кремовая карточка-вкладыш, которая открывается под всеми 4 створками */
 .fs-env-liner {
   position: absolute;
   inset: 0;
   z-index: 1;
   background:
-    radial-gradient(ellipse at 50% 24%, rgba(255, 253, 249, 0.98) 0%, rgba(246, 239, 228, 0.96) 56%, rgba(226, 213, 194, 0.96) 100%);
-  box-shadow: inset 0 28px 46px rgba(54, 34, 20, 0.14);
+    radial-gradient(ellipse at 50% 34%, rgba(255, 253, 249, 0.99) 0%, rgba(246, 239, 228, 0.97) 56%, rgba(226, 213, 194, 0.96) 100%);
+  box-shadow: inset 0 28px 46px rgba(54, 34, 20, 0.12);
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: center;
-  padding-top: 24vh;
 }
 
 .fs-env-liner-inner {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   opacity: 0;
-  transform: translateY(18px) scale(0.96);
-  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+  transform: translateY(20px) scale(0.95);
+  transition: opacity 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.55s, transform 1.75s cubic-bezier(0.22, 1, 0.36, 1) 0.55s;
 }
 
 .fs-liner-monogram {
   font-family: var(--font-script);
-  font-size: 56px;
+  font-size: 62px;
   line-height: 1;
-  color: rgba(54, 34, 20, 0.72);
+  color: rgba(54, 34, 20, 0.78);
 }
 
 .fs-liner-date {
   font-family: var(--font-serif);
-  font-size: 14px;
+  font-size: 15px;
   letter-spacing: 0.32em;
-  color: rgba(107, 66, 38, 0.75);
+  color: rgba(107, 66, 38, 0.78);
 }
 
-.fs-env-bottom {
+/* Чёткая классическая заглавная буква «А» (в Great Vibes заглавная «А» похожа на строчную) */
+.cap-initial {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.94em;
+  letter-spacing: -0.04em;
+  display: inline-block;
+  margin-right: -0.02em;
+}
+
+.fs-env-left,
+.fs-env-right,
+.fs-env-bottom-flap {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 2;
   pointer-events: none;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform, opacity;
 }
 
-.fs-env-bottom svg,
+.fs-env-left {
+  z-index: 2;
+  transform-origin: left center;
+  transform: rotateY(0deg);
+  transition: transform 2.35s cubic-bezier(0.26, 0.06, 0.22, 1) 0.55s, opacity 1.35s ease 1.45s;
+}
+
+.fs-env-right {
+  z-index: 2;
+  transform-origin: right center;
+  transform: rotateY(0deg);
+  transition: transform 2.35s cubic-bezier(0.26, 0.06, 0.22, 1) 0.55s, opacity 1.35s ease 1.45s;
+}
+
+.fs-env-bottom-flap {
+  z-index: 3;
+  transform-origin: bottom center;
+  transform: rotateX(0deg);
+  transition: transform 2.45s cubic-bezier(0.26, 0.06, 0.22, 1) 0.75s, opacity 1.35s ease 1.55s;
+}
+
+.fs-env-left svg,
+.fs-env-right svg,
+.fs-env-bottom-flap svg,
 .fs-env-top svg {
   width: 100%;
   height: 100%;
   display: block;
 }
 
-/* Верхний 3D-клапан откидывается вверх вокруг верхнего края экрана */
+/* Верхний 3D-клапан откидывается вверх вокруг верхнего края экрана (в ~2 раза медленнее) */
 .fs-env-top {
   position: absolute;
   top: 0;
@@ -142,7 +179,7 @@ body.splash-locked {
   transform-origin: top center;
   transform-style: preserve-3d;
   transform: rotateX(0deg);
-  transition: transform 1.35s cubic-bezier(0.32, 0.08, 0.24, 1) 0.18s, opacity 0.65s ease 0.95s;
+  transition: transform 2.55s cubic-bezier(0.26, 0.06, 0.22, 1) 0.22s, opacity 1.15s ease 1.65s;
   will-change: transform, opacity;
 }
 
@@ -160,7 +197,7 @@ body.splash-locked {
   left: 16px;
   right: 16px;
   text-align: center;
-  transition: opacity 0.55s ease 0.25s;
+  transition: opacity 0.9s ease 0.45s;
 }
 
 .fs-env-guest {
@@ -198,7 +235,7 @@ body.splash-locked {
   line-height: 1.55;
   color: var(--espresso);
   opacity: 0.85;
-  transition: opacity 0.32s ease;
+  transition: opacity 0.55s ease;
 }
 
 .envelope-splash.is-opening .fs-env-hint {
@@ -216,7 +253,7 @@ body.splash-locked {
   border-radius: 47% 53% 49% 51% / 52% 48% 52% 48%;
   overflow: hidden;
   box-shadow: 0 14px 32px rgba(28, 15, 6, 0.45);
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease 0.2s;
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.95s ease 0.25s;
   animation: fsSealPulse 3s ease-in-out infinite;
 }
 
@@ -233,11 +270,11 @@ body.splash-locked {
   50% { transform: translate(-50%, -50%) scale(1.045); }
 }
 
-/* Шаг 1–2: печать мягко затихает, верхний клапан откидывается вверх в 3D, открывая молочный вкладыш */
+/* Шаг 1–2: печать мягко затихает, ВСЕ 4 СТВОРКИ медленно и синхронно раскрываются в 3D */
 .envelope-splash.is-opening .fs-wax-seal {
   animation: none;
-  transform: translate(-50%, -50%) scale(0.94);
-  opacity: 0.25;
+  transform: translate(-50%, -50%) scale(0.92);
+  opacity: 0;
 }
 
 .envelope-splash.is-opening .fs-env-top {
@@ -245,8 +282,23 @@ body.splash-locked {
   opacity: 0;
 }
 
+.envelope-splash.is-opening .fs-env-left {
+  transform: rotateY(-128deg) translateX(-14%);
+  opacity: 0;
+}
+
+.envelope-splash.is-opening .fs-env-right {
+  transform: rotateY(128deg) translateX(14%);
+  opacity: 0;
+}
+
+.envelope-splash.is-opening .fs-env-bottom-flap {
+  transform: rotateX(-122deg) translateY(14%);
+  opacity: 0;
+}
+
 .envelope-splash.is-opening .fs-env-title-wrap {
-  opacity: 0.25;
+  opacity: 0.2;
 }
 
 .envelope-splash.is-opening .fs-env-liner-inner {
@@ -256,7 +308,7 @@ body.splash-locked {
 
 /* Шаг 3: атмосферный cross-dissolve прямо в Hero-экран */
 .envelope-splash.is-fading .fullscreen-envelope {
-  transform: scale(1.035);
+  transform: scale(1.03);
   opacity: 0;
 }
 
@@ -630,7 +682,7 @@ body.splash-locked {
   overflow: hidden;
   background:
     linear-gradient(180deg, rgba(250, 247, 242, 0.72) 0%, rgba(250, 247, 242, 0.58) 50%, rgba(250, 247, 242, 0.76) 100%),
-    url('assets/white-satin-bg.jpg') center/cover fixed no-repeat;
+    url('assets/white-satin-bg.jpg') center/cover no-repeat;
   background-color: var(--ivory);
 }
 
@@ -680,14 +732,74 @@ body.splash-locked {
   color: var(--text-muted);
 }
 
-/* Анимации управляются напрямую скроллом (без 3-секундных таймеров) */
-.reveal,
-.reveal-zoom,
-.photo-zoom-frame img,
-.swatch-stagger,
-.mono-left,
-.mono-right {
+/* Плавные одноразовые появления без дёрганья (через IntersectionObserver + CSS transition) */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform, opacity;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal-zoom {
+  opacity: 0;
+  transform: scale(1.05);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.reveal-zoom.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.prx-split {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.prx-split.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.swatch-stagger {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.swatch-stagger.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.swatch-stagger:nth-child(2) { transition-delay: 0.08s; }
+.swatch-stagger:nth-child(3) { transition-delay: 0.16s; }
+.swatch-stagger:nth-child(4) { transition-delay: 0.24s; }
+.swatch-stagger:nth-child(5) { transition-delay: 0.32s; }
+
+.mono-left {
+  opacity: 0;
+  transform: translate3d(-28px, 0, 0);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mono-right {
+  opacity: 0;
+  transform: translate3d(28px, 0, 0);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.footer-monogram-converge.is-visible .mono-left,
+.footer-monogram-converge.is-visible .mono-right {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
 .photo-zoom-frame {
@@ -701,6 +813,12 @@ body.splash-locked {
   object-fit: cover;
   object-position: center 8%;
   display: block;
+  transform: scale(1.06);
+  transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.photo-zoom-frame.is-visible img {
+  transform: scale(1);
 }
 
 /* Деликатный скролл-параллакс на веточках */
@@ -724,7 +842,7 @@ body.splash-locked {
 }
 
 .floral-morph {
-  transition: transform 0.2s linear;
+  will-change: transform;
 }
 
 /* Движущийся фон с цветами позади блока Мгновения */
@@ -963,32 +1081,35 @@ body.splash-locked {
   text-underline-offset: 4px;
 }
 
-/* ==================== 5. СКВОЗНАЯ 3D-АПЕРТУРА (из Макет №7) ==================== */
+/* ==================== 5. СКВОЗНАЯ 3D-АПЕРТУРА ==================== */
 .scroll-aperture {
   position: relative;
-  height: 240px;
+  height: clamp(300px, 44vw, 440px);
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
+  background: #23150b;
 }
 
 .aperture-photo {
   position: absolute;
-  inset: -25%;
-  background: url('assets/couple-moment-2.jpg?v=10') center 12%/cover no-repeat;
-  filter: sepia(16%) brightness(0.74);
+  inset: -8% 0;
+  background: url('assets/couple-aperture-wide.jpg?v=11') center 22%/cover no-repeat;
+  filter: brightness(0.84) contrast(1.03);
   will-change: transform;
 }
 
 .aperture-overlay {
   position: relative;
   z-index: 2;
+  align-self: flex-end;
+  margin-bottom: 24px;
   font-family: var(--font-serif);
-  font-size: 26px;
+  font-size: clamp(22px, 4vw, 30px);
   letter-spacing: 0.34em;
   color: var(--ivory);
-  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.65);
 }
 
 /* ==================== 6. ПРОГРАММА ДНЯ ==================== */

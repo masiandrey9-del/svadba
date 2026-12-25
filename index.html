@@ -9,36 +9,62 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=11" />
 </head>
 <body class="splash-locked">
 
-  <!-- ==================== 1. СТАРТОВЫЙ 3D-КОНВЕРТ (3D-ОТКИДЫВАНИЕ КЛАПАНА + CROSS-DISSOLVE) ==================== -->
+  <!-- ==================== 1. СТАРТОВЫЙ 3D-КОНВЕРТ (МЕДЛЕННОЕ 3D-РАСКРЫТИЕ ВСЕХ 4 СТВОРОК + CROSS-DISSOLVE) ==================== -->
   <div id="envelope-splash" class="envelope-splash" role="dialog" aria-label="Открыть свадебное приглашение">
     <button id="envelope-trigger" class="fullscreen-envelope" type="button" aria-label="Нажмите на конверт, чтобы открыть его">
-      <!-- Внутренний молочно-кремовый вкладыш, открывающийся под 3D-клапаном -->
+      <!-- Внутренний молочно-кремовый вкладыш, открывающийся под всеми 4 створками -->
       <div class="fs-env-liner" aria-hidden="true">
         <div class="fs-env-liner-inner">
-          <span class="fs-liner-monogram">А &amp; Н</span>
+          <span class="fs-liner-monogram"><span class="cap-initial">А</span> &amp; Н</span>
           <span class="fs-liner-date">07 · 05 · 2027</span>
         </div>
       </div>
 
-      <!-- Боковые створки и нижний арочный карман хлопкового конверта -->
-      <div class="fs-env-bottom">
-        <svg viewBox="0 0 400 700" preserveAspectRatio="none" aria-hidden="true">
+      <!-- Левая боковая створка (распахивается влево в 3D) -->
+      <div class="fs-env-left" aria-hidden="true">
+        <svg viewBox="0 0 400 700" preserveAspectRatio="none">
           <defs>
-            <pattern id="fsCottonBottom" patternUnits="userSpaceOnUse" width="400" height="700">
+            <pattern id="fsCottonLeft" patternUnits="userSpaceOnUse" width="400" height="700">
               <image href="assets/cotton-paper.jpg" x="0" y="0" width="400" height="700" preserveAspectRatio="xMidYMid slice" />
             </pattern>
             <linearGradient id="fsShadeLeft" x1="0" y1="0" x2="1" y2="0.4">
               <stop offset="0%" stop-color="rgba(54,34,20,0.06)" />
               <stop offset="100%" stop-color="rgba(54,34,20,0.16)" />
             </linearGradient>
+          </defs>
+          <polygon points="0,0 212,430 0,700" fill="url(#fsCottonLeft)" />
+          <polygon points="0,0 212,430 0,700" fill="url(#fsShadeLeft)" />
+        </svg>
+      </div>
+
+      <!-- Правая боковая створка (распахивается вправо в 3D) -->
+      <div class="fs-env-right" aria-hidden="true">
+        <svg viewBox="0 0 400 700" preserveAspectRatio="none">
+          <defs>
+            <pattern id="fsCottonRight" patternUnits="userSpaceOnUse" width="400" height="700">
+              <image href="assets/cotton-paper.jpg" x="0" y="0" width="400" height="700" preserveAspectRatio="xMidYMid slice" />
+            </pattern>
             <linearGradient id="fsShadeRight" x1="1" y1="0" x2="0" y2="0.4">
               <stop offset="0%" stop-color="rgba(54,34,20,0.06)" />
               <stop offset="100%" stop-color="rgba(54,34,20,0.16)" />
             </linearGradient>
+          </defs>
+          <polygon points="400,0 188,430 400,700" fill="url(#fsCottonRight)" />
+          <polygon points="400,0 188,430 400,700" fill="url(#fsShadeRight)" />
+        </svg>
+      </div>
+
+      <!-- Нижний арочный карман (плавно откидывается вниз в 3D) -->
+      <div class="fs-env-bottom-flap" aria-hidden="true">
+        <svg viewBox="0 0 400 700" preserveAspectRatio="none">
+          <defs>
+            <pattern id="fsCottonBottom" patternUnits="userSpaceOnUse" width="400" height="700">
+              <image href="assets/cotton-paper.jpg" x="0" y="0" width="400" height="700" preserveAspectRatio="xMidYMid slice" />
+            </pattern>
             <linearGradient id="fsShadeBottom" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="rgba(54,34,20,0.16)" />
               <stop offset="28%" stop-color="rgba(54,34,20,0.04)" />
@@ -48,13 +74,6 @@
               <feDropShadow dx="0" dy="-6" stdDeviation="8" flood-color="#2b190d" flood-opacity="0.18" />
             </filter>
           </defs>
-          <!-- Левая диагональная створка -->
-          <polygon points="0,120 198,430 0,700" fill="url(#fsCottonBottom)" />
-          <polygon points="0,120 198,430 0,700" fill="url(#fsShadeLeft)" />
-          <!-- Правая диагональная створка -->
-          <polygon points="400,120 202,430 400,700" fill="url(#fsCottonBottom)" />
-          <polygon points="400,120 202,430 400,700" fill="url(#fsShadeRight)" />
-          <!-- Нижний карман с плавной выпуклой аркой (как в референсе) -->
           <path d="M0,700 L0,492 L114,424 Q200,362 286,424 L400,492 L400,700 Z" fill="url(#fsCottonBottom)" filter="url(#fsPocketShadow)" />
           <path d="M0,700 L0,492 L114,424 Q200,362 286,424 L400,492 L400,700 Z" fill="url(#fsShadeBottom)" />
         </svg>
@@ -125,7 +144,7 @@
         </div>
 
         <h1 class="hero-3d-names">
-          <span class="name-line">Андрей</span>
+          <span class="name-line"><span class="cap-initial">А</span>ндрей</span>
           <span class="name-amp">&amp; Наталья</span>
         </h1>
 
@@ -148,7 +167,7 @@
               <p class="open-card-text">
                 С радостью приглашаем вас разделить с нами самый важный день — нашу свадьбу 7 мая 2027 года.
               </p>
-              <span class="open-card-sign">С любовью, Андрей и Наталья</span>
+              <span class="open-card-sign">С любовью, <span class="cap-initial">А</span>ндрей и Наталья</span>
             </div>
             <div class="open-env-pocket"></div>
           </button>
@@ -494,7 +513,7 @@
     <footer class="footer-section">
       <div class="container container-narrow">
         <div class="footer-monogram-converge" id="footer-converge">
-          <span class="mono-left">А</span>
+          <span class="mono-left"><span class="cap-initial">А</span></span>
           <span class="mono-amp">&amp;</span>
           <span class="mono-right">Н</span>
         </div>
@@ -537,6 +556,6 @@
     <img id="lightbox-img" src="" alt="" />
   </div>
 
-  <script src="script.js?v=10"></script>
+  <script src="script.js?v=11"></script>
 </body>
 </html>

@@ -62,8 +62,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // При нажатии на стартовый конверт:
-  // 1) Мгновенно включаем музыку и запускаем 3D-откидывание верхнего клапана вверх (как в референсе)
-  // 2) Когда клапан раскрыт и показался молочный вкладыш, делаем плавный cross-dissolve прямо в Hero
+  // 1) Мгновенно включаем музыку и запускаем медленное 3D-раскрытие всех 4 створок (верх, лево, право, низ)
+  // 2) Когда створки раскрыты и виден светлый вкладыш «А & Н», делаем плавный cross-dissolve прямо в Hero
   trigger.addEventListener('click', () => {
     if (splash.classList.contains('is-opening')) return;
     splash.classList.add('is-opening');
@@ -73,8 +73,8 @@ document.addEventListener('DOMContentLoaded', () => {
       splash.classList.add('is-fading');
       document.body.classList.remove('splash-locked');
       heroSection.classList.add('is-entered');
-      handleScrollMotion();
-    }, 1350);
+      scheduleScrollUpdate();
+    }, 2700);
   });
 
   // Нижний открытый конверт на первом экране: плавно выдвигает пригласительную карточку по центру
@@ -83,132 +83,80 @@ document.addEventListener('DOMContentLoaded', () => {
     heroCardHint.classList.add('is-hidden-hint');
   });
 
-  // ==================== 3. АНИМАЦИЯ ПРИ ПРОКРУТКЕ (ПРИВЯЗАНА К ПОЗИЦИИ СКРОЛЛА) ====================
-  function getScrollProgress(el, finishRatio = 0.56) {
-    const vh = window.innerHeight;
-    const rect = el.getBoundingClientRect();
-    const elCenter = rect.top + Math.min(rect.height * 0.45, vh * 0.35);
-    const startY = vh * 1.02;
-    const endY = vh * finishRatio;
-    const raw = (startY - elCenter) / (startY - endY);
-    return Math.max(0, Math.min(1, raw));
+  // ==================== 3. ПЛАВНЫЕ ПОЯВЛЕНИЯ И ПАРАЛЛАКС БЕЗ ДЁРГАНЬЯ (60 FPS) ====================
+  // Одноразовые появления элементов через IntersectionObserver — полностью исключают «корочение» и рывки
+  const observerTargets = document.querySelectorAll(
+    '.reveal, .reveal-zoom, .photo-zoom-frame, .prx-split, .swatch-stagger, #footer-converge'
+  );
+
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+    observerTargets.forEach((el) => revealObserver.observe(el));
+  } else {
+    observerTargets.forEach((el) => el.classList.add('is-visible'));
   }
 
-  function easeOutCubic(t) {
-    return 1 - Math.pow(1 - t, 3);
-  }
-
-  const revealEls = document.querySelectorAll('.reveal');
-  const zoomTitleEls = document.querySelectorAll('.reveal-zoom');
-  const photoZoomFrames = document.querySelectorAll('.photo-zoom-frame');
-  const swatchEls = document.querySelectorAll('.swatch-stagger');
-  const footerConverge = document.getElementById('footer-converge');
   const rsvpSection = document.getElementById('rsvp');
   const heroBg = document.getElementById('hero-3d-bg');
   const heroPolaroids = document.getElementById('hero-polaroid-cluster');
   const aperturePhoto = document.getElementById('aperture-photo');
   const botanicalEls = document.querySelectorAll('.botanical-parallax');
-  const splitEls = document.querySelectorAll('.prx-split');
+  const momentsBg = document.getElementById('moments-bg-layer');
   let rsvpSubmitted = false;
+  let scrollTicking = false;
 
-  function handleScrollMotion() {
+  // Лёгкий параллакс через requestAnimationFrame: читаем ТОЛЬКО статичных родителей, двигаем ТОЛЬКО внутренние слои
+  function updateParallax() {
+    scrollTicking = false;
     const sy = window.scrollY;
     const vh = window.innerHeight;
 
-    // Плавное появление текстовых блоков и карточек
-    revealEls.forEach((el) => {
-      const p = easeOutCubic(getScrollProgress(el, 0.68));
-      el.style.opacity = String(0.15 + 0.85 * p);
-      el.style.transform = `translate3d(0, ${(1 - p) * 32}px, 0)`;
-    });
-
-    // Фокусировка заголовков секций
-    zoomTitleEls.forEach((el) => {
-      const p = easeOutCubic(getScrollProgress(el, 0.62));
-      el.style.opacity = String(0.15 + 0.85 * p);
-      el.style.transform = `scale(${1 + (1 - p) * 0.1})`;
-    });
-
-    // Отдаление фотографий до масштаба 1:1 к середине экрана
-    photoZoomFrames.forEach((frame) => {
-      const img = frame.querySelector('img');
-      if (!img) return;
-      const p = easeOutCubic(getScrollProgress(frame, 0.52));
-      img.style.transform = `scale(${1 + (1 - p) * 0.22})`;
-      img.style.opacity = String(0.45 + 0.55 * p);
-    });
-
-    // Поочерёдный выезд оттенков дресс-кода
-    swatchEls.forEach((sw, idx) => {
-      const pRaw = getScrollProgress(sw.parentElement, 0.58);
-      const staggered = Math.max(0, Math.min(1, (pRaw - idx * 0.08) / 0.65));
-      const p = easeOutCubic(staggered);
-      sw.style.opacity = String(p);
-      sw.style.transform = `translate3d(${(1 - p) * 36}px, 0, 0)`;
-    });
-
-    // Сближение инициалов «А & Н» в финальном блоке
-    if (footerConverge) {
-      const p = easeOutCubic(getScrollProgress(footerConverge, 0.72));
-      const leftEl = footerConverge.querySelector('.mono-left');
-      const rightEl = footerConverge.querySelector('.mono-right');
-      if (leftEl) {
-        leftEl.style.opacity = String(p);
-        leftEl.style.transform = `translate3d(${(1 - p) * -42}px, 0, 0)`;
-      }
-      if (rightEl) {
-        rightEl.style.opacity = String(p);
-        rightEl.style.transform = `translate3d(${(1 - p) * 42}px, 0, 0)`;
-      }
-    }
-
     // Параллакс фона и снимков на первом экране
-    if (heroBg && sy < vh * 1.4) {
-      const scale = 1.04 + Math.min(sy / vh, 1) * 0.08;
-      heroBg.style.transform = `translate3d(0, ${sy * 0.22}px, 0) scale(${scale})`;
+    if (heroBg && sy < vh * 1.35) {
+      const scale = 1.04 + Math.min(sy / vh, 1) * 0.06;
+      heroBg.style.transform = `translate3d(0, ${(sy * 0.16).toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
     }
-    if (heroPolaroids && sy < vh * 1.4) {
-      heroPolaroids.style.transform = `translate3d(0, ${sy * -0.09}px, 0)`;
+    if (heroPolaroids && sy < vh * 1.35) {
+      heroPolaroids.style.transform = `translate3d(0, ${(sy * -0.06).toFixed(1)}px, 0)`;
     }
 
-    // Сквозное окно с фотографией между секциями
+    // Деликатный параллакс сквозной апертуры (без обрезки лиц)
     if (aperturePhoto) {
       const parentRect = aperturePhoto.parentElement.getBoundingClientRect();
       if (parentRect.bottom > 0 && parentRect.top < vh) {
         const progress = 1 - parentRect.bottom / (vh + parentRect.height);
-        const aScale = 1 + progress * 0.14;
-        const aY = (progress - 0.5) * 44;
-        aperturePhoto.style.transform = `translate3d(0, ${aY}px, 0) scale(${aScale})`;
+        const aY = (progress - 0.5) * 26;
+        aperturePhoto.style.transform = `translate3d(0, ${aY.toFixed(1)}px, 0)`;
       }
     }
 
-    // Декоративные ботанические веточки
+    // Декоративные ботанические веточки (мерим родительскую секцию)
     botanicalEls.forEach((el) => {
-      const speed = parseFloat(el.dataset.parallax || '0.1');
-      const maxRot = parseFloat(el.dataset.rotate || '0');
+      const speed = parseFloat(el.dataset.parallax || '0.08');
       const rect = el.parentElement.getBoundingClientRect();
-      const progress = Math.max(-1, Math.min(1, rect.top / vh));
-      const rot = maxRot ? progress * maxRot : 0;
-      const scale = 1 + (1 - Math.abs(progress)) * 0.08;
-      el.style.transform = `translate3d(0, ${rect.top * speed}px, 0) rotate(${rot}deg) scale(${scale})`;
+      if (rect.bottom > 0 && rect.top < vh) {
+        el.style.transform = `translate3d(0, ${(rect.top * speed * 0.65).toFixed(1)}px, 0)`;
+      }
     });
 
     // Движение фона в разделе «Мгновения»
-    const momentsBg = document.getElementById('moments-bg-layer');
     if (momentsBg) {
       const mRect = momentsBg.parentElement.getBoundingClientRect();
       if (mRect.bottom > 0 && mRect.top < vh) {
         const p = mRect.top / vh;
-        momentsBg.style.transform = `translate3d(0, ${p * -45}px, 0) scale(${1.08 + (1 - Math.abs(p)) * 0.06})`;
+        momentsBg.style.transform = `translate3d(0, ${(p * -28).toFixed(1)}px, 0)`;
       }
     }
-
-    // Горизонтальное выравнивание подзаголовков
-    splitEls.forEach((el) => {
-      const p = easeOutCubic(getScrollProgress(el, 0.56));
-      const dir = el.dataset.split === 'left' ? -1 : 1;
-      el.style.transform = `translate3d(${(1 - p) * 28 * dir}px, 0, 0)`;
-    });
 
     // Плавающая кнопка перехода к анкете
     if (!document.body.classList.contains('splash-locked') && !rsvpSubmitted) {
@@ -220,8 +168,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  window.addEventListener('scroll', handleScrollMotion, { passive: true });
-  handleScrollMotion();
+  function scheduleScrollUpdate() {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      window.requestAnimationFrame(updateParallax);
+    }
+  }
+
+  window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
+  scheduleScrollUpdate();
 
   // ==================== 4. ДОБАВЛЕНИЕ ДАТЫ В КАЛЕНДАРЬ ====================
   const googleCalBtn = document.getElementById('google-cal-btn');
