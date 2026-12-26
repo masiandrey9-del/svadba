@@ -40,7 +40,7 @@ body.splash-locked {
   display: none !important;
 }
 
-/* ==================== 1. ПОЛНОЭКРАННЫЙ 3D КОНВЕРТ (МЕДЛЕННОЕ РАСКРЫТИЕ ВСЕХ 4 СТВОРОК + CROSS-DISSOLVE) ==================== */
+/* ==================== 1. ПОЛНОЭКРАННЫЙ 3D КОНВЕРТ (БАРХАТНОЕ ПОЭТАПНОЕ 3D-РАСКРЫТИЕ + CROSS-DISSOLVE) ==================== */
 .envelope-splash {
   position: fixed;
   inset: 0;
@@ -49,7 +49,7 @@ body.splash-locked {
   align-items: center;
   justify-content: center;
   background: radial-gradient(circle at 50% 35%, #342114 0%, #1d1109 100%);
-  transition: opacity 1.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 1.55s ease;
+  transition: opacity 1.75s cubic-bezier(0.22, 0.61, 0.36, 1), visibility 1.75s ease;
 }
 
 .envelope-splash.is-fading {
@@ -71,19 +71,19 @@ body.splash-locked {
   overflow: hidden;
   display: block;
   outline: none;
-  perspective: 1500px;
+  perspective: 1800px;
   box-shadow: 0 0 70px rgba(0, 0, 0, 0.62);
-  transition: transform 1.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.45s ease;
+  transition: transform 1.85s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 1.65s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
-/* Внутренняя светлая молочно-кремовая карточка-вкладыш, которая открывается под всеми 4 створками */
+/* Внутренняя светлая молочно-кремовая карточка-вкладыш, которая плавно проявляется и приподнимается */
 .fs-env-liner {
   position: absolute;
   inset: 0;
   z-index: 1;
   background:
-    radial-gradient(ellipse at 50% 34%, rgba(255, 253, 249, 0.99) 0%, rgba(246, 239, 228, 0.97) 56%, rgba(226, 213, 194, 0.96) 100%);
-  box-shadow: inset 0 28px 46px rgba(54, 34, 20, 0.12);
+    radial-gradient(ellipse at 50% 36%, rgba(255, 253, 249, 0.99) 0%, rgba(246, 239, 228, 0.97) 56%, rgba(226, 213, 194, 0.96) 100%);
+  box-shadow: inset 0 28px 54px rgba(54, 34, 20, 0.10);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -95,15 +95,17 @@ body.splash-locked {
   align-items: center;
   gap: 10px;
   opacity: 0;
-  transform: translateY(20px) scale(0.95);
-  transition: opacity 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.55s, transform 1.75s cubic-bezier(0.22, 1, 0.36, 1) 0.55s;
+  transform: translate3d(0, 26px, 0) scale(0.95);
+  transition:
+    opacity 1.6s cubic-bezier(0.22, 0.61, 0.36, 1) 0.95s,
+    transform 2.0s cubic-bezier(0.22, 0.61, 0.36, 1) 0.95s;
 }
 
 .fs-liner-monogram {
   font-family: var(--font-script);
   font-size: 62px;
   line-height: 1;
-  color: rgba(54, 34, 20, 0.78);
+  color: rgba(54, 34, 20, 0.80);
 }
 
 .fs-liner-date {
@@ -113,15 +115,15 @@ body.splash-locked {
   color: rgba(107, 66, 38, 0.78);
 }
 
-/* Каллиграфическая заглавная «А» (Pinyon Script — та же каллиграфия пером, что и Great Vibes, но с классической треугольной «А») */
+/* Каллиграфическая заглавная «А» (Alex Brush — того же автора Robert Leuschke, что и Great Vibes, с идентичной толщиной штриха и наклоном) */
 .cap-initial {
-  font-family: 'Pinyon Script', var(--font-script);
+  font-family: 'Alex Brush', var(--font-script);
   font-style: normal;
   font-weight: 400;
-  font-size: 1.06em;
+  font-size: 1.04em;
   display: inline-block;
-  margin-right: -0.05em;
-  vertical-align: baseline;
+  margin-right: -0.06em;
+  transform: translateY(0.01em);
 }
 
 .fs-env-left,
@@ -137,25 +139,33 @@ body.splash-locked {
   will-change: transform, opacity;
 }
 
+/* Боковые створки мягко и плавно раскрываются в стороны после подъёма верхнего клапана */
 .fs-env-left {
   z-index: 2;
   transform-origin: left center;
-  transform: rotateY(0deg);
-  transition: transform 2.35s cubic-bezier(0.26, 0.06, 0.22, 1) 0.55s, opacity 1.35s ease 1.45s;
+  transform: translate3d(0, 0, 0) rotateY(0deg);
+  transition:
+    transform 2.1s cubic-bezier(0.22, 0.61, 0.36, 1) 1.05s,
+    opacity 1.45s cubic-bezier(0.22, 0.61, 0.36, 1) 1.45s;
 }
 
 .fs-env-right {
   z-index: 2;
   transform-origin: right center;
-  transform: rotateY(0deg);
-  transition: transform 2.35s cubic-bezier(0.26, 0.06, 0.22, 1) 0.55s, opacity 1.35s ease 1.45s;
+  transform: translate3d(0, 0, 0) rotateY(0deg);
+  transition:
+    transform 2.1s cubic-bezier(0.22, 0.61, 0.36, 1) 1.05s,
+    opacity 1.45s cubic-bezier(0.22, 0.61, 0.36, 1) 1.45s;
 }
 
+/* Нижний арочный карман бархатно опускается и откидывается вниз */
 .fs-env-bottom-flap {
   z-index: 3;
   transform-origin: bottom center;
-  transform: rotateX(0deg);
-  transition: transform 2.45s cubic-bezier(0.26, 0.06, 0.22, 1) 0.75s, opacity 1.35s ease 1.55s;
+  transform: translate3d(0, 0, 0) rotateX(0deg);
+  transition:
+    transform 2.2s cubic-bezier(0.22, 0.61, 0.36, 1) 1.2s,
+    opacity 1.45s cubic-bezier(0.22, 0.61, 0.36, 1) 1.6s;
 }
 
 .fs-env-left svg,
@@ -167,7 +177,7 @@ body.splash-locked {
   display: block;
 }
 
-/* Верхний 3D-клапан откидывается вверх вокруг верхнего края экрана (в ~2 раза медленнее) */
+/* Верхний 3D-клапан плавно откидывается вверх с реальной внутренней стороной */
 .fs-env-top {
   position: absolute;
   top: 0;
@@ -179,16 +189,25 @@ body.splash-locked {
   transform-origin: top center;
   transform-style: preserve-3d;
   transform: rotateX(0deg);
-  transition: transform 2.55s cubic-bezier(0.26, 0.06, 0.22, 1) 0.22s, opacity 1.15s ease 1.65s;
+  transition:
+    transform 2.15s cubic-bezier(0.22, 0.61, 0.36, 1) 0.32s,
+    opacity 0.95s ease 1.75s;
   will-change: transform, opacity;
 }
 
-.fs-env-top-front {
-  position: relative;
+.fs-env-top-front,
+.fs-env-top-back {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+}
+
+.fs-env-top-back {
+  transform: rotateX(180deg);
+  opacity: 0.92;
 }
 
 .fs-env-title-wrap {
@@ -197,7 +216,7 @@ body.splash-locked {
   left: 16px;
   right: 16px;
   text-align: center;
-  transition: opacity 0.9s ease 0.45s;
+  transition: opacity 0.85s ease 0.35s;
 }
 
 .fs-env-guest {
@@ -235,7 +254,7 @@ body.splash-locked {
   line-height: 1.55;
   color: var(--espresso);
   opacity: 0.85;
-  transition: opacity 0.55s ease;
+  transition: opacity 0.6s ease;
 }
 
 .envelope-splash.is-opening .fs-env-hint {
@@ -253,7 +272,9 @@ body.splash-locked {
   border-radius: 47% 53% 49% 51% / 52% 48% 52% 48%;
   overflow: hidden;
   box-shadow: 0 14px 32px rgba(28, 15, 6, 0.45);
-  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.95s ease 0.25s;
+  transition:
+    transform 0.75s cubic-bezier(0.22, 0.61, 0.36, 1),
+    opacity 0.65s ease 0.08s;
   animation: fsSealPulse 3s ease-in-out infinite;
 }
 
@@ -270,45 +291,45 @@ body.splash-locked {
   50% { transform: translate(-50%, -50%) scale(1.045); }
 }
 
-/* Шаг 1–2: печать мягко затихает, ВСЕ 4 СТВОРКИ медленно и синхронно раскрываются в 3D */
+/* Бархатное поэтапное раскрытие: печать снимается → клапан откидывается → боковые и нижний карман расходятся → вкладыш всплывает */
 .envelope-splash.is-opening .fs-wax-seal {
   animation: none;
-  transform: translate(-50%, -50%) scale(0.92);
+  transform: translate(-50%, -56%) scale(1.08);
   opacity: 0;
 }
 
 .envelope-splash.is-opening .fs-env-top {
-  transform: rotateX(166deg);
+  transform: rotateX(174deg);
   opacity: 0;
 }
 
 .envelope-splash.is-opening .fs-env-left {
-  transform: rotateY(-128deg) translateX(-14%);
+  transform: translate3d(-46%, 0, 0) rotateY(-42deg);
   opacity: 0;
 }
 
 .envelope-splash.is-opening .fs-env-right {
-  transform: rotateY(128deg) translateX(14%);
+  transform: translate3d(46%, 0, 0) rotateY(42deg);
   opacity: 0;
 }
 
 .envelope-splash.is-opening .fs-env-bottom-flap {
-  transform: rotateX(-122deg) translateY(14%);
+  transform: translate3d(0, 44%, 0) rotateX(-38deg);
   opacity: 0;
 }
 
 .envelope-splash.is-opening .fs-env-title-wrap {
-  opacity: 0.2;
+  opacity: 0;
 }
 
 .envelope-splash.is-opening .fs-env-liner-inner {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: translate3d(0, -10px, 0) scale(1);
 }
 
-/* Шаг 3: атмосферный cross-dissolve прямо в Hero-экран */
+/* Финальный атмосферный cross-dissolve прямо в Hero-экран */
 .envelope-splash.is-fading .fullscreen-envelope {
-  transform: scale(1.03);
+  transform: scale(1.04);
   opacity: 0;
 }
 

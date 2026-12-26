@@ -62,8 +62,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // При нажатии на стартовый конверт:
-  // 1) Мгновенно включаем музыку и запускаем медленное 3D-раскрытие всех 4 створок (верх, лево, право, низ)
-  // 2) Когда створки раскрыты и виден светлый вкладыш «А & Н», делаем плавный cross-dissolve прямо в Hero
+  // 1) Включаем музыку и запускаем поэтапное бархатное 3D-раскрытие всех 4 створок (с реальной изнанкой клапана)
+  // 2) Одновременно с пиком раскрытия вкладыша запускаем мягкий cross-dissolve прямо в Hero (без паузы)
   trigger.addEventListener('click', () => {
     if (splash.classList.contains('is-opening')) return;
     splash.classList.add('is-opening');
@@ -74,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
       document.body.classList.remove('splash-locked');
       heroSection.classList.add('is-entered');
       scheduleScrollUpdate();
-    }, 2700);
+    }, 2850);
   });
 
   // Нижний открытый конверт на первом экране: плавно выдвигает пригласительную карточку по центру
