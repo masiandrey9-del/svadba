@@ -630,7 +630,7 @@ body.splash-locked {
   background: transparent;
   cursor: pointer;
   transform: rotate(-2.5deg);
-  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 2.8s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 .hero-open-envelope.is-card-out {
@@ -667,12 +667,26 @@ body.splash-locked {
   justify-content: center;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
   z-index: 2;
-  transform: translateY(-4px);
-  transition: transform 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(0, -4px, 0) scale(0.985);
+  transition:
+    transform 3.1s cubic-bezier(0.22, 0.61, 0.36, 1),
+    box-shadow 3.1s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 .hero-open-envelope.is-card-out .open-env-card {
-  transform: translateY(-154px);
+  transform: translate3d(0, -154px, 0) scale(1);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
+}
+
+.open-card-text,
+.open-card-sign {
+  opacity: 0.72;
+  transition: opacity 2.6s cubic-bezier(0.22, 0.61, 0.36, 1) 0.45s;
+}
+
+.hero-open-envelope.is-card-out .open-card-text,
+.hero-open-envelope.is-card-out .open-card-sign {
+  opacity: 1;
 }
 
 .open-card-title {
@@ -1479,18 +1493,19 @@ body::before {
 
 .footer-monogram-converge {
   display: inline-flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: center;
-  gap: 10px;
-  margin-bottom: 22px;
-  font-family: var(--font-serif);
-  font-size: 46px;
+  gap: 12px;
+  margin-bottom: 18px;
+  font-family: var(--font-script);
+  font-size: clamp(54px, 12vw, 68px);
+  line-height: 1;
   color: var(--champagne);
 }
 
 .mono-amp {
   font-family: var(--font-script);
-  font-size: 30px;
+  font-size: 0.72em;
   color: var(--mocha);
 }
 
