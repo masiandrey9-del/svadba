@@ -728,8 +728,8 @@ body::before {
   margin-top: -24px;
   position: relative;
   z-index: 4;
-  background: linear-gradient(180deg, rgba(250, 247, 242, 0.85) 0%, rgba(250, 247, 242, 0) 56px);
-  box-shadow: 0 -14px 36px rgba(30, 16, 8, 0.10);
+  background: linear-gradient(180deg, rgba(250, 247, 242, 0.92) 0%, rgba(250, 247, 242, 0) 48px);
+  box-shadow: none;
 }
 
 .container {
