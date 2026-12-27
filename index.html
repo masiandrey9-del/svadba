@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=13" />
+  <link rel="stylesheet" href="styles.css?v=14" />
 </head>
 <body class="splash-locked">
 
@@ -119,6 +119,15 @@
       <p class="fs-env-hint">Нажмите на конверт,<br />чтобы открыть его</p>
     </button>
   </div>
+
+  <!-- Фоновая мелодия: Ludovico Einaudi — Nuvole Bianche (обрезана с 0:23 до 3:11, плавный fade-in/out) -->
+  <audio id="wedding-audio" src="assets/nuvole-bianche.mp3?v=14" preload="auto" loop></audio>
+
+  <!-- Кнопка управления звуком (появляется только после открытия конверта) -->
+  <button id="music-toggle-btn" class="music-fab is-hidden" type="button" aria-label="Пауза музыки" aria-pressed="true">
+    <span class="music-fab-icon" aria-hidden="true">♪</span>
+    <span class="music-fab-label">Музыка</span>
+  </button>
 
   <!-- Плавающая кнопка «Ответить на приглашение» (появляется при скролле) -->
   <a id="floating-rsvp-btn" class="floating-rsvp is-hidden" href="#rsvp">
@@ -562,6 +571,6 @@
     <img id="lightbox-img" src="" alt="" />
   </div>
 
-  <script src="script.js?v=13"></script>
+  <script src="script.js?v=14"></script>
 </body>
 </html>

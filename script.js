@@ -12,54 +12,115 @@ document.addEventListener('DOMContentLoaded', () => {
     greetingTitleEl.textContent = `${guestName}!`;
   }
 
-  // ==================== 2. СТАРТОВЫЙ КОНВЕРТ И АВТОЗАПУСК МУЗЫКИ ====================
+  // ==================== 2. СТАРТОВЫЙ КОНВЕРТ И АВТОЗАПУСК МУЗЫКИ (LUDOVICO EINAUDI — NUVOLE BIANCHE) ====================
   const splash = document.getElementById('envelope-splash');
   const trigger = document.getElementById('envelope-trigger');
   const heroSection = document.getElementById('hero');
   const floatingRsvp = document.getElementById('floating-rsvp-btn');
   const heroCardTrigger = document.getElementById('hero-card-trigger');
   const heroCardHint = document.getElementById('hero-card-hint');
+  const weddingAudio = document.getElementById('wedding-audio');
+  const musicToggleBtn = document.getElementById('music-toggle-btn');
+  const musicToggleLabel = musicToggleBtn ? musicToggleBtn.querySelector('.music-fab-label') : null;
 
-  let audioCtx = null;
-  let musicInterval = null;
   let isPlaying = false;
+  let userPaused = false;
+  let fadeTimer = null;
+  const TARGET_VOLUME = 0.58;
 
-  // Мягкий перезвон (временная замена до загрузки выбранного MP3-трека)
-  function playSoftChime() {
-    if (!audioCtx) return;
-    const notes = [261.63, 329.63, 392.0, 493.88, 523.25];
-    const freq = notes[Math.floor(Math.random() * notes.length)];
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-    gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + 0.35);
-    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 2.6);
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start();
-    osc.stop(audioCtx.currentTime + 2.7);
+  function updateMusicButton() {
+    if (!musicToggleBtn) return;
+    musicToggleBtn.classList.toggle('is-playing', isPlaying);
+    musicToggleBtn.setAttribute('aria-pressed', String(isPlaying));
+    musicToggleBtn.setAttribute('aria-label', isPlaying ? 'Поставить музыку на паузу' : 'Включить музыку');
+    if (musicToggleLabel) {
+      musicToggleLabel.textContent = isPlaying ? 'Музыка' : 'Без звука';
+    }
+  }
+
+  function fadeVolumeTo(target, durationMs = 2200, onDone) {
+    if (!weddingAudio) return;
+    if (fadeTimer) clearInterval(fadeTimer);
+    const startVol = weddingAudio.volume;
+    const steps = 28;
+    const stepMs = Math.max(20, Math.round(durationMs / steps));
+    let current = 0;
+
+    fadeTimer = setInterval(() => {
+      current += 1;
+      const ratio = Math.min(1, current / steps);
+      const nextVol = startVol + (target - startVol) * ratio;
+      weddingAudio.volume = Math.max(0, Math.min(1, nextVol));
+      if (ratio >= 1) {
+        clearInterval(fadeTimer);
+        fadeTimer = null;
+        if (onDone) onDone();
+      }
+    }, stepMs);
   }
 
   function startMusic() {
+    if (!weddingAudio) return;
     try {
-      if (!audioCtx) {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        audioCtx = new AudioContext();
-      }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
-      if (!isPlaying) {
+      weddingAudio.volume = 0.02;
+      const playPromise = weddingAudio.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise
+          .then(() => {
+            isPlaying = true;
+            userPaused = false;
+            updateMusicButton();
+            fadeVolumeTo(TARGET_VOLUME, 2400);
+          })
+          .catch(() => {
+            isPlaying = false;
+            updateMusicButton();
+          });
+      } else {
         isPlaying = true;
-        playSoftChime();
-        musicInterval = setInterval(playSoftChime, 1900);
+        userPaused = false;
+        updateMusicButton();
+        fadeVolumeTo(TARGET_VOLUME, 2400);
       }
     } catch (_) {
-      // Игнорируем ограничения браузера, если аудиоконтекст недоступен
+      isPlaying = false;
+      updateMusicButton();
     }
   }
+
+  function pauseMusic(byUser = true) {
+    if (!weddingAudio) return;
+    if (byUser) userPaused = true;
+    fadeVolumeTo(0.01, 450, () => {
+      weddingAudio.pause();
+      isPlaying = false;
+      updateMusicButton();
+    });
+  }
+
+  if (musicToggleBtn) {
+    musicToggleBtn.addEventListener('click', () => {
+      if (isPlaying) {
+        pauseMusic(true);
+      } else {
+        startMusic();
+      }
+    });
+  }
+
+  // Автопауза при сворачивании вкладки и мягкое возобновление при возврате
+  document.addEventListener('visibilitychange', () => {
+    if (!weddingAudio) return;
+    if (document.hidden) {
+      if (isPlaying) {
+        weddingAudio.pause();
+        isPlaying = false;
+        updateMusicButton();
+      }
+    } else if (!userPaused && !document.body.classList.contains('splash-locked')) {
+      startMusic();
+    }
+  });
 
   // При нажатии на стартовый конверт:
   // 1) Включаем музыку и запускаем поэтапное бархатное 3D-раскрытие всех 4 створок (с реальной изнанкой клапана)
@@ -73,6 +134,7 @@ document.addEventListener('DOMContentLoaded', () => {
       splash.classList.add('is-fading');
       document.body.classList.remove('splash-locked');
       heroSection.classList.add('is-entered');
+      if (musicToggleBtn) musicToggleBtn.classList.remove('is-hidden');
       scheduleScrollUpdate();
     }, 2850);
   });
