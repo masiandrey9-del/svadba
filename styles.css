@@ -40,7 +40,7 @@ body.splash-locked {
   display: none !important;
 }
 
-/* ==================== 1. ПОЛНОЭКРАННЫЙ 3D КОНВЕРТ (БАРХАТНОЕ ПОЭТАПНОЕ 3D-РАСКРЫТИЕ + CROSS-DISSOLVE) ==================== */
+/* ==================== 1. ПОЛНОЭКРАННЫЙ 3D КОНВЕРТ (НЕТОРОПЛИВОЕ БАРХАТНОЕ 3D-РАСКРЫТИЕ + CROSS-DISSOLVE) ==================== */
 .envelope-splash {
   position: fixed;
   inset: 0;
@@ -49,7 +49,7 @@ body.splash-locked {
   align-items: center;
   justify-content: center;
   background: radial-gradient(circle at 50% 35%, #342114 0%, #1d1109 100%);
-  transition: opacity 1.75s cubic-bezier(0.22, 0.61, 0.36, 1), visibility 1.75s ease;
+  transition: opacity 2.15s cubic-bezier(0.22, 0.61, 0.36, 1), visibility 2.15s ease;
 }
 
 .envelope-splash.is-fading {
@@ -73,7 +73,7 @@ body.splash-locked {
   outline: none;
   perspective: 1800px;
   box-shadow: 0 0 70px rgba(0, 0, 0, 0.62);
-  transition: transform 1.85s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 1.65s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition: transform 2.25s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 2.05s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 /* Внутренняя светлая молочно-кремовая карточка-вкладыш, которая плавно проявляется и приподнимается */
@@ -97,8 +97,8 @@ body.splash-locked {
   opacity: 0;
   transform: translate3d(0, 26px, 0) scale(0.95);
   transition:
-    opacity 1.6s cubic-bezier(0.22, 0.61, 0.36, 1) 0.95s,
-    transform 2.0s cubic-bezier(0.22, 0.61, 0.36, 1) 0.95s;
+    opacity 2.0s cubic-bezier(0.22, 0.61, 0.36, 1) 1.35s,
+    transform 2.45s cubic-bezier(0.22, 0.61, 0.36, 1) 1.35s;
 }
 
 .fs-liner-monogram {
@@ -139,14 +139,14 @@ body.splash-locked {
   will-change: transform, opacity;
 }
 
-/* Боковые створки мягко и плавно раскрываются в стороны после подъёма верхнего клапана */
+/* Боковые створки неторопливо и плавно раскрываются в стороны после подъёма верхнего клапана */
 .fs-env-left {
   z-index: 2;
   transform-origin: left center;
   transform: translate3d(0, 0, 0) rotateY(0deg);
   transition:
-    transform 2.1s cubic-bezier(0.22, 0.61, 0.36, 1) 1.05s,
-    opacity 1.45s cubic-bezier(0.22, 0.61, 0.36, 1) 1.45s;
+    transform 2.85s cubic-bezier(0.22, 0.61, 0.36, 1) 1.45s,
+    opacity 1.95s cubic-bezier(0.22, 0.61, 0.36, 1) 1.95s;
 }
 
 .fs-env-right {
@@ -154,8 +154,8 @@ body.splash-locked {
   transform-origin: right center;
   transform: translate3d(0, 0, 0) rotateY(0deg);
   transition:
-    transform 2.1s cubic-bezier(0.22, 0.61, 0.36, 1) 1.05s,
-    opacity 1.45s cubic-bezier(0.22, 0.61, 0.36, 1) 1.45s;
+    transform 2.85s cubic-bezier(0.22, 0.61, 0.36, 1) 1.45s,
+    opacity 1.95s cubic-bezier(0.22, 0.61, 0.36, 1) 1.95s;
 }
 
 /* Нижний арочный карман бархатно опускается и откидывается вниз */
@@ -164,8 +164,8 @@ body.splash-locked {
   transform-origin: bottom center;
   transform: translate3d(0, 0, 0) rotateX(0deg);
   transition:
-    transform 2.2s cubic-bezier(0.22, 0.61, 0.36, 1) 1.2s,
-    opacity 1.45s cubic-bezier(0.22, 0.61, 0.36, 1) 1.6s;
+    transform 2.95s cubic-bezier(0.22, 0.61, 0.36, 1) 1.65s,
+    opacity 1.95s cubic-bezier(0.22, 0.61, 0.36, 1) 2.15s;
 }
 
 .fs-env-left svg,
@@ -177,7 +177,7 @@ body.splash-locked {
   display: block;
 }
 
-/* Верхний 3D-клапан плавно откидывается вверх с реальной внутренней стороной */
+/* Верхний 3D-клапан медленно и плавно откидывается вверх с реальной внутренней стороной */
 .fs-env-top {
   position: absolute;
   top: 0;
@@ -190,8 +190,8 @@ body.splash-locked {
   transform-style: preserve-3d;
   transform: rotateX(0deg);
   transition:
-    transform 2.15s cubic-bezier(0.22, 0.61, 0.36, 1) 0.32s,
-    opacity 0.95s ease 1.75s;
+    transform 2.95s cubic-bezier(0.22, 0.61, 0.36, 1) 0.45s,
+    opacity 1.35s ease 2.45s;
   will-change: transform, opacity;
 }
 
@@ -423,11 +423,11 @@ body.splash-locked {
   text-align: center;
 }
 
-/* Медленное, плавное появление элементов первой страницы (~2x мягче и медленнее) */
+/* Неторопливое, кинематографичное появление фотографий и элементов первой страницы */
 .hero-3d-inner > * {
   opacity: 0;
-  transform: translateY(28px) scale(0.97);
-  transition: opacity 1.9s cubic-bezier(0.19, 1, 0.22, 1), transform 2.1s cubic-bezier(0.19, 1, 0.22, 1);
+  transform: translateY(30px) scale(0.96);
+  transition: opacity 2.65s cubic-bezier(0.16, 1, 0.3, 1), transform 2.95s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .hero-3d-section.is-entered .hero-3d-inner > * {
@@ -435,11 +435,11 @@ body.splash-locked {
   transform: translateY(0) scale(1);
 }
 
-.hero-3d-section.is-entered .hero-top-meta { transition-delay: 0.1s; }
-.hero-3d-section.is-entered .hero-polaroid-cluster { transition-delay: 0.35s; }
-.hero-3d-section.is-entered .hero-3d-names { transition-delay: 0.6s; }
-.hero-3d-section.is-entered .hero-3d-place { transition-delay: 0.78s; }
-.hero-3d-section.is-entered .hero-bottom-envelope-zone { transition-delay: 0.98s; }
+.hero-3d-section.is-entered .hero-top-meta { transition-delay: 0.35s; }
+.hero-3d-section.is-entered .hero-polaroid-cluster { transition-delay: 0.85s; }
+.hero-3d-section.is-entered .hero-3d-names { transition-delay: 1.45s; }
+.hero-3d-section.is-entered .hero-3d-place { transition-delay: 1.85s; }
+.hero-3d-section.is-entered .hero-bottom-envelope-zone { transition-delay: 2.25s; }
 
 .hero-top-meta {
   width: 100%;
@@ -696,15 +696,31 @@ body.splash-locked {
   filter: brightness(1.01) drop-shadow(0 -6px 14px rgba(34, 18, 8, 0.25));
 }
 
-/* ==================== ОБЩИЕ СЕКЦИИ И СКРУГЛЁННЫЕ ЛИСТЫ ==================== */
+/* ==================== ЕДИНЫЙ БЕСШОВНЫЙ СВЕТЛЫЙ ШЁЛКОВЫЙ ФОН (БЕЗ СТЫКОВ МЕЖДУ СЕКЦИЯМИ) ==================== */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(250, 247, 242, 0.70) 0%, rgba(250, 247, 242, 0.56) 50%, rgba(250, 247, 242, 0.74) 100%),
+    url('assets/white-satin-bg.jpg') center/cover no-repeat;
+  background-color: var(--ivory);
+  transform: translateZ(0);
+  pointer-events: none;
+}
+
+.invite-page {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==================== ОБЩИЕ СЕКЦИИ И ПЛАВНЫЕ ПЕРЕХОДЫ ==================== */
 .section {
   padding: 72px 20px;
   position: relative;
   overflow: hidden;
-  background:
-    linear-gradient(180deg, rgba(250, 247, 242, 0.72) 0%, rgba(250, 247, 242, 0.58) 50%, rgba(250, 247, 242, 0.76) 100%),
-    url('assets/white-satin-bg.jpg') center/cover no-repeat;
-  background-color: var(--ivory);
+  background: transparent;
 }
 
 .sheet-section {
@@ -712,6 +728,7 @@ body.splash-locked {
   margin-top: -24px;
   position: relative;
   z-index: 4;
+  background: linear-gradient(180deg, rgba(250, 247, 242, 0.94) 0%, rgba(250, 247, 242, 0.45) 18%, rgba(250, 247, 242, 0) 42%);
   box-shadow: 0 -14px 36px rgba(30, 16, 8, 0.12);
 }
 
@@ -866,7 +883,7 @@ body.splash-locked {
   will-change: transform;
 }
 
-/* Движущийся фон с цветами позади блока Мгновения */
+/* Движущийся фон с цветами позади блока Мгновения (с мягким растворением сверху и снизу без швов) */
 .moments-section {
   position: relative;
 }
@@ -875,9 +892,11 @@ body.splash-locked {
   position: absolute;
   inset: -12% 0;
   background: url('assets/hero-3d-backdrop.jpg') center/cover no-repeat;
-  opacity: 0.08;
+  opacity: 0.06;
   pointer-events: none;
   will-change: transform;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 18%, black 82%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, black 18%, black 82%, transparent 100%);
 }
 
 .dresscode-section {
